@@ -1,0 +1,54 @@
+{
+  "voice": "Gacrux",
+  "defaultStyle": "calm weary noir",
+  "scenes": [
+    {
+      "text": "Tujuh tahun kabut asap menutup kota bawah. Sejak itu, warga mulai kehilangan bayangan, dan perlahan lupa nama mereka sendiri.",
+      "style": "calm weary noir"
+    },
+    {
+      "text": "Namaku Nala. Malam itu di gang basah, dari bawah talang seng, aku mendengar bunyi gunting.",
+      "style": "dry observational noir"
+    },
+    {
+      "text": "Seorang bocah berjongkok di sebelah tukang roti yang tertidur, mengupas bayangan pria itu dari dinding bata seperti kertas basah.",
+      "style": "hushed tense observation"
+    },
+    {
+      "text": "Begitu sepatuku menghantam seng, ia lari ke atap. Di bawah lampu jalan, kakinya sendiri tidak meninggalkan bayangan.",
+      "style": "brisk urgent noir"
+    },
+    {
+      "text": "Satu bayangan terlepas dari tasnya, merayap ketakutan di dinding, lalu menghilang ke balik cerobong asap.",
+      "style": "tense amazed whisper"
+    },
+    {
+      "text": "Ia tidak bersembunyi di bawah. Ia justru memanjat menara derek tua, lurus ke arah langit kabut.",
+      "style": "strained focused cadence"
+    },
+    {
+      "text": "Di puncak besi, tanganku nyaris merampas tasnya. <long pause> Lalu lampuku menyorot rangka bambu raksasa di belakangnya.",
+      "style": "firm halted surprise"
+    },
+    {
+      "text": "Tiap bayangan dijahit rapi dengan benang emas jadi layar layang-layang. Hanya itu yang cukup ringan sekaligus gelap untuk menangkap angin badai di atas asap.",
+      "style": "soft reflective wonder"
+    },
+    {
+      "text": "Ujung sayap terakhir masih kosong. <short pause> Aku berdiri di depan lentera, melepas bayanganku sendiri, dan memegangi tulangnya.",
+      "style": "warm steady resolve"
+    },
+    {
+      "text": "Tali kami ulur menembus badai. <long pause> Layar bayangan itu menyala emas dan merobek dinding kabut.",
+      "style": "urgent hopeful awe"
+    },
+    {
+      "text": "Dari celah langit, bayangan warga turun perlahan ke tumit mereka. Kota bawah akhirnya kembali mengingat pagi.",
+      "style": "warm gentle calm"
+    },
+    {
+      "text": "Di tepi atap ini, kami berdua hanya duduk diam, menjaga satu bayangan panjang yang jatuh bersama.",
+      "style": "quiet warm ending"
+    }
+  ]
+}

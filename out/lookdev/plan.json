@@ -1,0 +1,28 @@
+{
+  "lookdev": {
+    "out": "out/lookdev",
+    "frames": [4.2, 17.2, 34.2, 47.8, 86.0, 109.2]
+  },
+  "assets": [
+    {
+      "asset": "nala",
+      "sheet": "out/lookdev/assets-nala.jpg",
+      "views": ["front", "three-quarter", "side", "detail"]
+    },
+    {
+      "asset": "reno",
+      "sheet": "out/lookdev/assets-reno.jpg",
+      "views": ["front", "three-quarter", "side", "detail"]
+    },
+    {
+      "asset": "kite",
+      "sheet": "out/lookdev/assets-kite.jpg",
+      "views": ["front", "three-quarter", "side", "detail"]
+    },
+    {
+      "asset": "baker",
+      "sheet": "out/lookdev/assets-baker.jpg",
+      "views": ["front", "three-quarter", "side", "detail"]
+    }
+  ]
+}

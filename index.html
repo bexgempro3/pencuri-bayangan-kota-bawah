@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pencuri Bayangan Kota Bawah — 2.5D Film</title>
+  <style>
+    @font-face {
+      font-family: "DisplayFont";
+      src: url("./assets/fonts/display.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "CaptionFont";
+      src: url("./assets/fonts/caption.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: block;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #090b10;
+    }
+    #stage {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+    }
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      display: block;
+    }
+    #hud {
+      pointer-events: none;
+    }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/node_modules/three/build/three.module.js",
+      "three/addons/": "/node_modules/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl" width="1280" height="720"></canvas>
+    <canvas id="hud" width="1280" height="720"></canvas>
+  </div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { PALETTE } from "./src/palette.js";
+    import { createTextures } from "./src/textures.js";
+    import { createWorld } from "./src/world.js";
+    import { createOverlay, parseVtt } from "./src/overlay.js";
+    import { FILM_DUR, buildEvents, createFilmDirector } from "./src/timeline.js";
+
+    const glCanvas = document.getElementById("gl");
+    const hudCanvas = document.getElementById("hud");
+
+    const renderer = new THREE.WebGLRenderer({
+      canvas: glCanvas,
+      antialias: true,
+      powerPreference: "high-performance",
+      preserveDrawingBuffer: true,
+    });
+    renderer.setSize(1280, 720, false);
+    renderer.setPixelRatio(1);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(PALETTE.skyNight, 0.022);
+
+    const camera = new THREE.PerspectiveCamera(42, 1280 / 720, 0.1, 120);
+
+    async function init() {
+      await document.fonts.ready;
+
+      let cues = [];
+      try {
+        const res = await fetch("./audio/subtitles.vtt");
+        if (res.ok) cues = parseVtt(await res.text());
+      } catch {}
+
+      const tex = createTextures();
+      const world = createWorld(scene, tex);
+      const overlay = createOverlay(hudCanvas, cues);
+      const director = createFilmDirector(scene, camera, renderer, tex, world, overlay);
+
+      window.DUR = FILM_DUR;
+      window.EV = buildEvents();
+      window.render = (t) => director.renderFilm(t);
+      window.renderAsset = (asset, view) => director.renderAsset(asset, view);
+      window.render(0);
+      window.READY = true;
+    }
+
+    init().catch((err) => {
+      console.error(err);
+      throw err;
+    });
+  </script>
+</body>
+</html>

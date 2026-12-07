@@ -1,0 +1,15 @@
+{
+  "name": "pencuri-bayangan-kota-bawah",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-fonts": "node scripts/prepare-fonts.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.1.0",
+    "@fontsource/plus-jakarta-sans": "^5.1.0",
+    "playwright-core": "^1.51.0",
+    "three": "^0.172.0"
+  }
+}

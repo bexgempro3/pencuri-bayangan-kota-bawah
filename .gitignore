@@ -1,0 +1,14 @@
+node_modules/
+out/chunks/
+out/lookdev/*.jpg
+out/qa/*.jpg
+out/*.mp4
+out/*.txt
+.sfx-cache/
+audio/.tts-cache.json
+audio/.groq-cache.json
+audio/mix.wav
+audio/events.json
+assets/sfx/*.wav
+style-ref.jpg
+*.log

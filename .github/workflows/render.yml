@@ -1,0 +1,167 @@
+name: Cinecode Chunked Film Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      chunks:
+        description: "Number of parallel render chunks (max 16)"
+        required: false
+        default: "16"
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      total_frames: ${{ steps.plan.outputs.total_frames }}
+      dur: ${{ steps.plan.outputs.dur }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install tools & deps
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          pip install --quiet numpy scipy soundfile
+          npm install --no-audit --no-fund
+          npx playwright-core install chromium-headless-shell
+          node scripts/prepare-fonts.mjs
+
+      - name: Fetch SFX, export events & build audio mix
+        run: |
+          if [ -f scripts/fetch-sfx.mjs ]; then node scripts/fetch-sfx.mjs; fi
+          node tools/cinecode/events.mjs . --out audio/events.json --angle swiftshader
+          python3 audio/mix.py
+
+      - name: Compute render chunk matrix
+        id: plan
+        run: |
+          node -e '
+            const fs = require("fs");
+            const ev = JSON.parse(fs.readFileSync("audio/events.json", "utf8"));
+            const dur = Number(ev.dur);
+            if (!(dur > 0)) throw new Error("Invalid window.DUR");
+            const fps = 24;
+            const total = Math.ceil(dur * fps);
+            const maxChunks = Math.min(16, Math.max(1, Number("${{ inputs.chunks }}" || 16)), total);
+            const per = Math.ceil(total / maxChunks);
+            const chunks = [];
+            for (let i = 0; i < maxChunks; i++) {
+              const start = i * per;
+              const end = Math.min(total, start + per);
+              if (start < end) {
+                chunks.push({ idx: String(i).padStart(2, "0"), start, end });
+              }
+            }
+            const out = process.env.GITHUB_OUTPUT;
+            fs.appendFileSync(out, `dur=${dur.toFixed(3)}\n`);
+            fs.appendFileSync(out, `total_frames=${total}\n`);
+            fs.appendFileSync(out, `matrix=${JSON.stringify(chunks)}\n`);
+            console.log(`Planned ${total} frames (${dur.toFixed(2)}s) across ${chunks.length} chunks.`);
+          '
+
+      - name: Upload prepared audio & assets bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: film-bundle
+          retention-days: 1
+          path: |
+            assets/
+            audio/mix.wav
+            audio/events.json
+
+  render:
+    needs: bundle
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        chunk: ${{ fromJson(needs.bundle.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: film-bundle
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install runtime deps
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          npm install --no-audit --no-fund
+          npx playwright-core install chromium-headless-shell
+
+      - name: Render chunk ${{ matrix.chunk.idx }} [${{ matrix.chunk.start }}..${{ matrix.chunk.end }})
+        run: |
+          node scripts/render-chunk.mjs . \
+            --start-frame ${{ matrix.chunk.start }} \
+            --end-frame ${{ matrix.chunk.end }} \
+            --fps 24 --size 1280x720 --workers 2 \
+            --crf 21 --preset medium --angle swiftshader \
+            --out out/chunks/chunk_${{ matrix.chunk.idx }}.mp4
+
+      - name: Upload chunk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk.idx }}
+          retention-days: 1
+          path: out/chunks/chunk_${{ matrix.chunk.idx }}.mp4
+
+  merge:
+    needs: [bundle, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: film-bundle
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: out/chunks
+          merge-multiple: true
+
+      - name: Concatenate chunks & mux audio (-14 LUFS loudnorm)
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          mkdir -p out
+          for f in "$PWD"/out/chunks/chunk_*.mp4; do echo "file '$f'"; done | sort > out/chunks.txt
+          cat out/chunks.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i out/chunks.txt -c copy -movflags +faststart out/video_only.mp4
+
+          STATS=$(ffmpeg -hide_banner -i out/video_only.mp4 -i audio/mix.wav -map 1:a:0 -af "loudnorm=I=-14:TP=-1.0:LRA=11:print_format=json" -f null - 2>&1)
+          echo "$STATS"
+          AF=$(node -e '
+            const txt = process.argv[1];
+            const m = txt.match(/\{\s*"input_i"[\s\S]*?\}/);
+            if (!m) { console.log("aformat=sample_rates=48000:channel_layouts=stereo,apad"); process.exit(0); }
+            const d = JSON.parse(m[0]);
+            console.log(`loudnorm=I=-14:TP=-1.0:LRA=11:linear=true:measured_I=${d.input_i}:measured_TP=${d.input_tp}:measured_LRA=${d.input_lra}:measured_thresh=${d.input_thresh}:offset=${d.target_offset},aformat=sample_rates=48000:channel_layouts=stereo,apad`);
+          ' "$STATS")
+
+          ffmpeg -y -loglevel error -i out/video_only.mp4 -i audio/mix.wav \
+            -map 0:v:0 -map 1:a:0 -c:v copy -af "$AF" \
+            -c:a aac -b:a 128k -ar 48000 -ac 2 -shortest -movflags +faststart out/film.mp4
+
+      - name: Verify final MP4 streams, black frames, and loudness
+        run: |
+          ffprobe -v error -show_entries format=duration,size \
+            -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,sample_rate,channels \
+            -of json out/film.mp4
+          ffmpeg -i out/film.mp4 -vf "blackdetect=d=0.5:pix_th=0.05" \
+            -af "volumedetect,ebur128=framelog=quiet" -f null - 2>&1 \
+            | grep -E "black_start|max_volume|mean_volume|I:|Peak:" || true
+
+      - name: Upload final film.mp4
+        uses: actions/upload-artifact@v4
+        with:
+          name: film-mp4
+          retention-days: 1
+          path: out/film.mp4

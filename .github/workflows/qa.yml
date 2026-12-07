@@ -1,0 +1,65 @@
+name: Cinecode QA & Look-Dev
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "lookdev | qa | all"
+        required: true
+        default: "lookdev"
+      style_times:
+        description: "4 timestamps for style-ref.jpg (space separated)"
+        required: false
+        default: "4.5 38.0 95.0 116.5"
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Ensure FFmpeg and Python DSP deps
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          pip install --quiet numpy scipy soundfile
+
+      - name: Install Node deps & headless Chromium
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright-core install chromium-headless-shell
+          node scripts/prepare-fonts.mjs
+
+      - name: Run Look-Dev & Asset QA
+        if: inputs.mode == 'lookdev' || inputs.mode == 'all'
+        run: |
+          node tools/cinecode/still.mjs . --plan out/lookdev/plan.json --angle swiftshader
+
+      - name: Fetch SFX, export events & build audio mix
+        if: inputs.mode == 'qa' || inputs.mode == 'all'
+        run: |
+          if [ -f scripts/fetch-sfx.mjs ]; then node scripts/fetch-sfx.mjs; fi
+          node tools/cinecode/events.mjs . --out audio/events.json --angle swiftshader
+          python3 audio/mix.py
+
+      - name: Run Contact-Sheet QA & style-ref.jpg
+        if: inputs.mode == 'qa' || inputs.mode == 'all'
+        run: |
+          node tools/cinecode/still.mjs . --plan out/qa/plan.json --angle swiftshader
+          node tools/cinecode/still.mjs . ${{ inputs.style_times }} --size 1280x720 --scale 0.75 --sheet style-ref.jpg --angle swiftshader
+
+      - name: Upload QA artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-artifacts
+          retention-days: 1
+          path: |
+            out/lookdev/*.jpg
+            out/qa/*.jpg
+            style-ref.jpg
+            audio/events.json

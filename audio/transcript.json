@@ -1,0 +1,2025 @@
+{
+  "model": "whisper-large-v3",
+  "duration": 128.000003584,
+  "text": " Tujuh tahun kabut asap menutup kota bawah. Sejak itu, warga mulai kehilangan bayangan. Dan perlahan lupa nama mereka sendiri. Namaku Nala. Malam itu, di gang basah, dari bawah talang seng, aku mendengar bunyi gunting. Seorang bocah berjongkok di sebelah tukang roti yang tertidur Mengupas bayangan pria itu dari dinding bata seperti kertas basah Begitu sepatuku menghantam Seng, ia lari ke atap Di bawah lampu jalan, kakinya sendiri tidak meninggalkan bayangan Satu bayangan terlepas dari tasnya Merayap ketakutan di dinding Lalu menghilang kebalik cerobong asap Ia tidak bersembunyi di bawah Ia justru memanjat menara deret tua Lurus ke arah langit kabut Ia tidak bersembunyi di bawah Ia justru memanjat benara deret tua Lurus ke arah langit kabut Di puncak besi Tanganku nyaris merampas tasnya Lalu Lampuku menyorot rangka bambu raksasa di belakangnya Tiap bayangan Dicahit rapi dengan benang emas Jadi layar layang-layang Hanya itu yang cukup ringan sekaligus gelap untuk menangkap angin badai di atas asap Ujung sayap terakhir masih kosong Aku berdiri di depan lemtera Melepas bayanganku sendiri dan memegangi tulangnya Tali kami ulur menembus badai Layar bayangan itu menyala emas dan merobek dinding kabut Dari celah langit, bayangan warga turun perlahan ke tumit mereka Kota bawah akhirnya kembali mengingat pagi Di tepi atap ini, kami berdua hanya duduk diam Menjaga satu bayangan panjang yang jatuh bersama",
+  "words": [
+    {
+      "word": "Tujuh",
+      "start": 0,
+      "end": 0.24
+    },
+    {
+      "word": "tahun",
+      "start": 0.24,
+      "end": 0.7
+    },
+    {
+      "word": "kabut",
+      "start": 0.7,
+      "end": 1.1
+    },
+    {
+      "word": "asap",
+      "start": 1.1,
+      "end": 1.7
+    },
+    {
+      "word": "menutup",
+      "start": 1.7,
+      "end": 2.4
+    },
+    {
+      "word": "kota",
+      "start": 2.4,
+      "end": 2.7
+    },
+    {
+      "word": "bawah.",
+      "start": 2.7,
+      "end": 3.3
+    },
+    {
+      "word": "Sejak",
+      "start": 4.7,
+      "end": 5
+    },
+    {
+      "word": "itu,",
+      "start": 5,
+      "end": 6.46
+    },
+    {
+      "word": "warga",
+      "start": 6.46,
+      "end": 6.66
+    },
+    {
+      "word": "mulai",
+      "start": 6.66,
+      "end": 6.94
+    },
+    {
+      "word": "kehilangan",
+      "start": 6.94,
+      "end": 7.44
+    },
+    {
+      "word": "bayangan.",
+      "start": 7.44,
+      "end": 8
+    },
+    {
+      "word": "Dan",
+      "start": 9.34,
+      "end": 9.5
+    },
+    {
+      "word": "perlahan",
+      "start": 9.5,
+      "end": 9.98
+    },
+    {
+      "word": "lupa",
+      "start": 9.98,
+      "end": 10.46
+    },
+    {
+      "word": "nama",
+      "start": 10.46,
+      "end": 11.04
+    },
+    {
+      "word": "mereka",
+      "start": 11.04,
+      "end": 11.4
+    },
+    {
+      "word": "sendiri.",
+      "start": 11.4,
+      "end": 11.9
+    },
+    {
+      "word": "Namaku",
+      "start": 15.16,
+      "end": 15.64
+    },
+    {
+      "word": "Nala.",
+      "start": 15.64,
+      "end": 16
+    },
+    {
+      "word": "Malam",
+      "start": 17.48,
+      "end": 17.76
+    },
+    {
+      "word": "itu,",
+      "start": 17.76,
+      "end": 18.14
+    },
+    {
+      "word": "di",
+      "start": 18.14,
+      "end": 18.9
+    },
+    {
+      "word": "gang",
+      "start": 18.9,
+      "end": 19.02
+    },
+    {
+      "word": "basah,",
+      "start": 19.02,
+      "end": 19.56
+    },
+    {
+      "word": "dari",
+      "start": 20.76,
+      "end": 20.94
+    },
+    {
+      "word": "bawah",
+      "start": 20.94,
+      "end": 21.28
+    },
+    {
+      "word": "talang",
+      "start": 21.28,
+      "end": 21.7
+    },
+    {
+      "word": "seng,",
+      "start": 21.7,
+      "end": 21.98
+    },
+    {
+      "word": "aku",
+      "start": 22.76,
+      "end": 22.86
+    },
+    {
+      "word": "mendengar",
+      "start": 22.86,
+      "end": 23.32
+    },
+    {
+      "word": "bunyi",
+      "start": 23.32,
+      "end": 23.62
+    },
+    {
+      "word": "gunting.",
+      "start": 23.62,
+      "end": 24.18
+    },
+    {
+      "word": "Seorang",
+      "start": 27.54,
+      "end": 27.88
+    },
+    {
+      "word": "bocah",
+      "start": 27.88,
+      "end": 28.36
+    },
+    {
+      "word": "berjongkok",
+      "start": 28.36,
+      "end": 28.98
+    },
+    {
+      "word": "di",
+      "start": 28.98,
+      "end": 29.22
+    },
+    {
+      "word": "sebelah",
+      "start": 29.22,
+      "end": 29.42
+    },
+    {
+      "word": "tukang",
+      "start": 29.42,
+      "end": 29.72
+    },
+    {
+      "word": "roti",
+      "start": 29.72,
+      "end": 30.1
+    },
+    {
+      "word": "yang",
+      "start": 30.1,
+      "end": 30.24
+    },
+    {
+      "word": "tertidur",
+      "start": 30.24,
+      "end": 30.98
+    },
+    {
+      "word": "Mengupas",
+      "start": 32.12,
+      "end": 32.7
+    },
+    {
+      "word": "bayangan",
+      "start": 32.7,
+      "end": 33.14
+    },
+    {
+      "word": "pria",
+      "start": 33.14,
+      "end": 33.4
+    },
+    {
+      "word": "itu",
+      "start": 33.4,
+      "end": 33.76
+    },
+    {
+      "word": "dari",
+      "start": 33.76,
+      "end": 34.02
+    },
+    {
+      "word": "dinding",
+      "start": 34.02,
+      "end": 34.32
+    },
+    {
+      "word": "bata",
+      "start": 34.32,
+      "end": 34.74
+    },
+    {
+      "word": "seperti",
+      "start": 34.74,
+      "end": 35.74
+    },
+    {
+      "word": "kertas",
+      "start": 35.74,
+      "end": 36.12
+    },
+    {
+      "word": "basah",
+      "start": 36.12,
+      "end": 36.74
+    },
+    {
+      "word": "Begitu",
+      "start": 39.74,
+      "end": 40.14
+    },
+    {
+      "word": "sepatuku",
+      "start": 40.14,
+      "end": 40.62
+    },
+    {
+      "word": "menghantam",
+      "start": 40.62,
+      "end": 41.18
+    },
+    {
+      "word": "Seng,",
+      "start": 41.18,
+      "end": 42.3
+    },
+    {
+      "word": "ia",
+      "start": 42.3,
+      "end": 42.46
+    },
+    {
+      "word": "lari",
+      "start": 42.46,
+      "end": 42.74
+    },
+    {
+      "word": "ke",
+      "start": 42.74,
+      "end": 42.9
+    },
+    {
+      "word": "atap",
+      "start": 42.9,
+      "end": 43.24
+    },
+    {
+      "word": "Di",
+      "start": 44.62,
+      "end": 44.86
+    },
+    {
+      "word": "bawah",
+      "start": 44.86,
+      "end": 45.08
+    },
+    {
+      "word": "lampu",
+      "start": 45.08,
+      "end": 45.36
+    },
+    {
+      "word": "jalan,",
+      "start": 45.36,
+      "end": 46.58
+    },
+    {
+      "word": "kakinya",
+      "start": 46.58,
+      "end": 46.82
+    },
+    {
+      "word": "sendiri",
+      "start": 46.82,
+      "end": 47.14
+    },
+    {
+      "word": "tidak",
+      "start": 47.14,
+      "end": 47.52
+    },
+    {
+      "word": "meninggalkan",
+      "start": 47.52,
+      "end": 48.06
+    },
+    {
+      "word": "bayangan",
+      "start": 48.06,
+      "end": 48.5
+    },
+    {
+      "word": "Satu",
+      "start": 51.34,
+      "end": 51.6
+    },
+    {
+      "word": "bayangan",
+      "start": 51.6,
+      "end": 51.94
+    },
+    {
+      "word": "terlepas",
+      "start": 51.94,
+      "end": 52.42
+    },
+    {
+      "word": "dari",
+      "start": 52.42,
+      "end": 52.68
+    },
+    {
+      "word": "tasnya",
+      "start": 52.68,
+      "end": 53.2
+    },
+    {
+      "word": "Merayap",
+      "start": 54.04,
+      "end": 54.5
+    },
+    {
+      "word": "ketakutan",
+      "start": 54.5,
+      "end": 54.94
+    },
+    {
+      "word": "di",
+      "start": 54.94,
+      "end": 55.1
+    },
+    {
+      "word": "dinding",
+      "start": 55.1,
+      "end": 55.46
+    },
+    {
+      "word": "Lalu",
+      "start": 55.42,
+      "end": 56.46
+    },
+    {
+      "word": "menghilang",
+      "start": 56.46,
+      "end": 57.06
+    },
+    {
+      "word": "kebalik",
+      "start": 57.06,
+      "end": 57.64
+    },
+    {
+      "word": "cerobong",
+      "start": 57.64,
+      "end": 57.98
+    },
+    {
+      "word": "asap",
+      "start": 57.98,
+      "end": 58.42
+    },
+    {
+      "word": "Ia",
+      "start": 60.82,
+      "end": 61.04
+    },
+    {
+      "word": "tidak",
+      "start": 61.04,
+      "end": 61.26
+    },
+    {
+      "word": "bersembunyi",
+      "start": 61.26,
+      "end": 61.8
+    },
+    {
+      "word": "di",
+      "start": 61.8,
+      "end": 61.98
+    },
+    {
+      "word": "bawah",
+      "start": 61.98,
+      "end": 62.38
+    },
+    {
+      "word": "Ia",
+      "start": 63.32,
+      "end": 63.6
+    },
+    {
+      "word": "justru",
+      "start": 63.6,
+      "end": 63.94
+    },
+    {
+      "word": "memanjat",
+      "start": 63.94,
+      "end": 64.48
+    },
+    {
+      "word": "menara",
+      "start": 64.48,
+      "end": 64.86
+    },
+    {
+      "word": "deret",
+      "start": 64.86,
+      "end": 65.14
+    },
+    {
+      "word": "tua",
+      "start": 65.14,
+      "end": 65.48
+    },
+    {
+      "word": "Lurus",
+      "start": 65.44,
+      "end": 66.86
+    },
+    {
+      "word": "ke",
+      "start": 66.86,
+      "end": 67.3
+    },
+    {
+      "word": "arah",
+      "start": 67.3,
+      "end": 67.4
+    },
+    {
+      "word": "langit",
+      "start": 67.4,
+      "end": 67.7
+    },
+    {
+      "word": "kabut",
+      "start": 67.7,
+      "end": 68.08
+    },
+    {
+      "word": "Ia",
+      "start": 68.88,
+      "end": 69.48
+    },
+    {
+      "word": "tidak",
+      "start": 69.48,
+      "end": 69.5
+    },
+    {
+      "word": "bersembunyi",
+      "start": 61.24,
+      "end": 61.8
+    },
+    {
+      "word": "di",
+      "start": 61.8,
+      "end": 61.96
+    },
+    {
+      "word": "bawah",
+      "start": 61.96,
+      "end": 62.38
+    },
+    {
+      "word": "Ia",
+      "start": 63.3,
+      "end": 63.58
+    },
+    {
+      "word": "justru",
+      "start": 63.58,
+      "end": 63.94
+    },
+    {
+      "word": "memanjat",
+      "start": 63.94,
+      "end": 64.46
+    },
+    {
+      "word": "benara",
+      "start": 64.46,
+      "end": 64.84
+    },
+    {
+      "word": "deret",
+      "start": 64.84,
+      "end": 65.14
+    },
+    {
+      "word": "tua",
+      "start": 65.14,
+      "end": 65.5
+    },
+    {
+      "word": "Lurus",
+      "start": 65.4,
+      "end": 66.86
+    },
+    {
+      "word": "ke",
+      "start": 66.86,
+      "end": 67.28
+    },
+    {
+      "word": "arah",
+      "start": 67.28,
+      "end": 67.42
+    },
+    {
+      "word": "langit",
+      "start": 67.42,
+      "end": 67.7
+    },
+    {
+      "word": "kabut",
+      "start": 67.7,
+      "end": 68.12
+    },
+    {
+      "word": "Di",
+      "start": 70.4,
+      "end": 70.66
+    },
+    {
+      "word": "puncak",
+      "start": 70.66,
+      "end": 70.94
+    },
+    {
+      "word": "besi",
+      "start": 70.94,
+      "end": 71.38
+    },
+    {
+      "word": "Tanganku",
+      "start": 72.2,
+      "end": 72.62
+    },
+    {
+      "word": "nyaris",
+      "start": 72.62,
+      "end": 73
+    },
+    {
+      "word": "merampas",
+      "start": 73,
+      "end": 73.479996
+    },
+    {
+      "word": "tasnya",
+      "start": 73.479996,
+      "end": 73.96
+    },
+    {
+      "word": "Lalu",
+      "start": 74.9,
+      "end": 75.3
+    },
+    {
+      "word": "Lampuku",
+      "start": 76.3,
+      "end": 76.72
+    },
+    {
+      "word": "menyorot",
+      "start": 76.72,
+      "end": 77.16
+    },
+    {
+      "word": "rangka",
+      "start": 77.16,
+      "end": 77.54
+    },
+    {
+      "word": "bambu",
+      "start": 77.54,
+      "end": 77.86
+    },
+    {
+      "word": "raksasa",
+      "start": 77.86,
+      "end": 78.42
+    },
+    {
+      "word": "di",
+      "start": 78.42,
+      "end": 78.6
+    },
+    {
+      "word": "belakangnya",
+      "start": 78.6,
+      "end": 79.18
+    },
+    {
+      "word": "Tiap",
+      "start": 81.78,
+      "end": 82.14
+    },
+    {
+      "word": "bayangan",
+      "start": 82.14,
+      "end": 82.78
+    },
+    {
+      "word": "Dicahit",
+      "start": 83.28,
+      "end": 83.86
+    },
+    {
+      "word": "rapi",
+      "start": 83.86,
+      "end": 84.32
+    },
+    {
+      "word": "dengan",
+      "start": 84.32,
+      "end": 84.58
+    },
+    {
+      "word": "benang",
+      "start": 84.58,
+      "end": 84.84
+    },
+    {
+      "word": "emas",
+      "start": 84.84,
+      "end": 85.32
+    },
+    {
+      "word": "Jadi",
+      "start": 85.38,
+      "end": 85.92
+    },
+    {
+      "word": "layar",
+      "start": 85.92,
+      "end": 86.4
+    },
+    {
+      "word": "layang-layang",
+      "start": 86.4,
+      "end": 87.12
+    },
+    {
+      "word": "Hanya",
+      "start": 88.32,
+      "end": 88.54
+    },
+    {
+      "word": "itu",
+      "start": 88.54,
+      "end": 88.86
+    },
+    {
+      "word": "yang",
+      "start": 88.86,
+      "end": 89.04
+    },
+    {
+      "word": "cukup",
+      "start": 89.04,
+      "end": 89.34
+    },
+    {
+      "word": "ringan",
+      "start": 89.34,
+      "end": 89.84
+    },
+    {
+      "word": "sekaligus",
+      "start": 89.84,
+      "end": 90.46
+    },
+    {
+      "word": "gelap",
+      "start": 90.46,
+      "end": 90.96
+    },
+    {
+      "word": "untuk",
+      "start": 90.96,
+      "end": 91.58
+    },
+    {
+      "word": "menangkap",
+      "start": 91.58,
+      "end": 92.14
+    },
+    {
+      "word": "angin",
+      "start": 92.14,
+      "end": 92.5
+    },
+    {
+      "word": "badai",
+      "start": 92.5,
+      "end": 92.94
+    },
+    {
+      "word": "di",
+      "start": 92.94,
+      "end": 93.2
+    },
+    {
+      "word": "atas",
+      "start": 93.2,
+      "end": 93.36
+    },
+    {
+      "word": "asap",
+      "start": 93.36,
+      "end": 93.8
+    },
+    {
+      "word": "Ujung",
+      "start": 94.619995,
+      "end": 94.9
+    },
+    {
+      "word": "sayap",
+      "start": 94.9,
+      "end": 95.18
+    },
+    {
+      "word": "terakhir",
+      "start": 95.18,
+      "end": 95.54
+    },
+    {
+      "word": "masih",
+      "start": 95.54,
+      "end": 95.8
+    },
+    {
+      "word": "kosong",
+      "start": 95.8,
+      "end": 96.2
+    },
+    {
+      "word": "Aku",
+      "start": 96.96,
+      "end": 97.240005
+    },
+    {
+      "word": "berdiri",
+      "start": 97.240005,
+      "end": 97.66
+    },
+    {
+      "word": "di",
+      "start": 97.66,
+      "end": 97.84
+    },
+    {
+      "word": "depan",
+      "start": 97.84,
+      "end": 98.020004
+    },
+    {
+      "word": "lemtera",
+      "start": 98.020004,
+      "end": 98.4
+    },
+    {
+      "word": "Melepas",
+      "start": 99.32,
+      "end": 99.78
+    },
+    {
+      "word": "bayanganku",
+      "start": 99.78,
+      "end": 100.32
+    },
+    {
+      "word": "sendiri",
+      "start": 100.32,
+      "end": 100.78
+    },
+    {
+      "word": "dan",
+      "start": 100.78,
+      "end": 101.119995
+    },
+    {
+      "word": "memegangi",
+      "start": 101.119995,
+      "end": 102.06
+    },
+    {
+      "word": "tulangnya",
+      "start": 102.06,
+      "end": 102.58
+    },
+    {
+      "word": "Tali",
+      "start": 103.740005,
+      "end": 104.020004
+    },
+    {
+      "word": "kami",
+      "start": 104.020004,
+      "end": 104.32
+    },
+    {
+      "word": "ulur",
+      "start": 104.32,
+      "end": 104.6
+    },
+    {
+      "word": "menembus",
+      "start": 104.6,
+      "end": 104.92
+    },
+    {
+      "word": "badai",
+      "start": 104.92,
+      "end": 105.34
+    },
+    {
+      "word": "Layar",
+      "start": 106.32,
+      "end": 106.8
+    },
+    {
+      "word": "bayangan",
+      "start": 106.8,
+      "end": 107.18
+    },
+    {
+      "word": "itu",
+      "start": 107.18,
+      "end": 107.479996
+    },
+    {
+      "word": "menyala",
+      "start": 107.479996,
+      "end": 107.82
+    },
+    {
+      "word": "emas",
+      "start": 107.82,
+      "end": 108.3
+    },
+    {
+      "word": "dan",
+      "start": 108.3,
+      "end": 108.9
+    },
+    {
+      "word": "merobek",
+      "start": 108.9,
+      "end": 109.42
+    },
+    {
+      "word": "dinding",
+      "start": 109.42,
+      "end": 109.7
+    },
+    {
+      "word": "kabut",
+      "start": 109.7,
+      "end": 110.1
+    },
+    {
+      "word": "Dari",
+      "start": 110.880005,
+      "end": 111.18
+    },
+    {
+      "word": "celah",
+      "start": 111.18,
+      "end": 111.44
+    },
+    {
+      "word": "langit,",
+      "start": 111.44,
+      "end": 112.66
+    },
+    {
+      "word": "bayangan",
+      "start": 112.66,
+      "end": 112.979996
+    },
+    {
+      "word": "warga",
+      "start": 112.979996,
+      "end": 113.36
+    },
+    {
+      "word": "turun",
+      "start": 113.36,
+      "end": 113.8
+    },
+    {
+      "word": "perlahan",
+      "start": 113.8,
+      "end": 114.34
+    },
+    {
+      "word": "ke",
+      "start": 114.34,
+      "end": 114.54
+    },
+    {
+      "word": "tumit",
+      "start": 114.54,
+      "end": 114.7
+    },
+    {
+      "word": "mereka",
+      "start": 114.7,
+      "end": 115.04
+    },
+    {
+      "word": "Kota",
+      "start": 116.66,
+      "end": 116.9
+    },
+    {
+      "word": "bawah",
+      "start": 116.9,
+      "end": 117.36
+    },
+    {
+      "word": "akhirnya",
+      "start": 117.36,
+      "end": 118.380005
+    },
+    {
+      "word": "kembali",
+      "start": 118.380005,
+      "end": 118.82
+    },
+    {
+      "word": "mengingat",
+      "start": 118.82,
+      "end": 119.240005
+    },
+    {
+      "word": "pagi",
+      "start": 119.240005,
+      "end": 119.66
+    },
+    {
+      "word": "Di",
+      "start": 120.56,
+      "end": 120.7
+    },
+    {
+      "word": "tepi",
+      "start": 120.7,
+      "end": 120.94
+    },
+    {
+      "word": "atap",
+      "start": 120.94,
+      "end": 121.2
+    },
+    {
+      "word": "ini,",
+      "start": 121.2,
+      "end": 122.44
+    },
+    {
+      "word": "kami",
+      "start": 122.44,
+      "end": 122.56
+    },
+    {
+      "word": "berdua",
+      "start": 122.56,
+      "end": 122.94
+    },
+    {
+      "word": "hanya",
+      "start": 122.94,
+      "end": 123.14
+    },
+    {
+      "word": "duduk",
+      "start": 123.14,
+      "end": 123.4
+    },
+    {
+      "word": "diam",
+      "start": 123.4,
+      "end": 123.68
+    },
+    {
+      "word": "Menjaga",
+      "start": 124.42,
+      "end": 124.98
+    },
+    {
+      "word": "satu",
+      "start": 124.98,
+      "end": 125.4
+    },
+    {
+      "word": "bayangan",
+      "start": 125.4,
+      "end": 125.8
+    },
+    {
+      "word": "panjang",
+      "start": 125.8,
+      "end": 126.36
+    },
+    {
+      "word": "yang",
+      "start": 126.36,
+      "end": 126.88
+    },
+    {
+      "word": "jatuh",
+      "start": 126.88,
+      "end": 127.26
+    },
+    {
+      "word": "bersama",
+      "start": 127.26,
+      "end": 127.78
+    }
+  ],
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0,
+      "end": 3.36,
+      "text": " Tujuh tahun kabut asap menutup kota bawah.",
+      "tokens": [
+        50365,
+        314,
+        4579,
+        3232,
+        34656,
+        27835,
+        325,
+        382,
+        569,
+        1706,
+        325,
+        1010,
+        350,
+        5377,
+        40463,
+        545,
+        13,
+        50533
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.26090983,
+      "compression_ratio": 1.4155844,
+      "no_speech_prob": 0.17443848
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 4.7,
+      "end": 8.08,
+      "text": " Sejak itu, warga mulai kehilangan bayangan.",
+      "tokens": [
+        50600,
+        1100,
+        36230,
+        9032,
+        11,
+        1516,
+        3680,
+        14077,
+        1301,
+        39616,
+        388,
+        17017,
+        13642,
+        17017,
+        13,
+        50769
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.26090983,
+      "compression_ratio": 1.4155844,
+      "no_speech_prob": 0.17443848
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 9.34,
+      "end": 11.94,
+      "text": " Dan perlahan lupa nama mereka sendiri.",
+      "tokens": [
+        50832,
+        3394,
+        680,
+        14918,
+        282,
+        287,
+        25686,
+        297,
+        2404,
+        23171,
+        39536,
+        13,
+        50962
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.26090983,
+      "compression_ratio": 1.4155844,
+      "no_speech_prob": 0.17443848
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 14.5,
+      "end": 16.039999,
+      "text": " Namaku Nala.",
+      "tokens": [
+        51090,
+        10684,
+        15803,
+        426,
+        5159,
+        13,
+        51167
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.26090983,
+      "compression_ratio": 1.4155844,
+      "no_speech_prob": 0.17443848
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 17.46,
+      "end": 19.58,
+      "text": " Malam itu, di gang basah,",
+      "tokens": [
+        51238,
+        5746,
+        335,
+        9032,
+        11,
+        1026,
+        10145,
+        987,
+        545,
+        11,
+        51344
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.26090983,
+      "compression_ratio": 1.4155844,
+      "no_speech_prob": 0.17443848
+    },
+    {
+      "id": 5,
+      "seek": 0,
+      "start": 20.76,
+      "end": 21.96,
+      "text": " dari bawah talang seng,",
+      "tokens": [
+        51403,
+        15597,
+        40463,
+        545,
+        4023,
+        656,
+        262,
+        1501,
+        11,
+        51463
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.26090983,
+      "compression_ratio": 1.4155844,
+      "no_speech_prob": 0.17443848
+    },
+    {
+      "id": 6,
+      "seek": 0,
+      "start": 21.96,
+      "end": 24.22,
+      "text": " aku mendengar bunyi gunting.",
+      "tokens": [
+        51463,
+        21093,
+        31161,
+        1501,
+        289,
+        6702,
+        8461,
+        3874,
+        783,
+        13,
+        51576
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.26090983,
+      "compression_ratio": 1.4155844,
+      "no_speech_prob": 0.17443848
+    },
+    {
+      "id": 7,
+      "seek": 2422,
+      "start": 24.22,
+      "end": 31.039999,
+      "text": " Seorang bocah berjongkok di sebelah tukang roti yang tertidur",
+      "tokens": [
+        50365,
+        1100,
+        37909,
+        34624,
+        71,
+        5948,
+        73,
+        556,
+        33754,
+        1026,
+        46122,
+        545,
+        256,
+        2034,
+        656,
+        4297,
+        72,
+        5581,
+        38726,
+        327,
+        374,
+        50706
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.14029016,
+      "compression_ratio": 1.4907975,
+      "no_speech_prob": 0.011672974
+    },
+    {
+      "id": 8,
+      "seek": 2422,
+      "start": 31.039999,
+      "end": 36.8,
+      "text": " Mengupas bayangan pria itu dari dinding bata seperti kertas basah",
+      "tokens": [
+        50706,
+        29090,
+        1010,
+        296,
+        13642,
+        17017,
+        1790,
+        64,
+        9032,
+        15597,
+        274,
+        9245,
+        272,
+        3274,
+        28693,
+        350,
+        49215,
+        987,
+        545,
+        50994
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.14029016,
+      "compression_ratio": 1.4907975,
+      "no_speech_prob": 0.011672974
+    },
+    {
+      "id": 9,
+      "seek": 2422,
+      "start": 36.8,
+      "end": 43.26,
+      "text": " Begitu sepatuku menghantam Seng, ia lari ke atap",
+      "tokens": [
+        50994,
+        879,
+        70,
+        6380,
+        369,
+        11584,
+        24164,
+        15330,
+        71,
+        394,
+        335,
+        318,
+        1501,
+        11,
+        20721,
+        1613,
+        72,
+        803,
+        412,
+        569,
+        51317
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.14029016,
+      "compression_ratio": 1.4907975,
+      "no_speech_prob": 0.011672974
+    },
+    {
+      "id": 10,
+      "seek": 2422,
+      "start": 43.26,
+      "end": 48.559998,
+      "text": " Di bawah lampu jalan, kakinya sendiri tidak meninggalkan bayangan",
+      "tokens": [
+        51317,
+        8789,
+        40463,
+        545,
+        12684,
+        84,
+        361,
+        14163,
+        11,
+        350,
+        12709,
+        3016,
+        39536,
+        18943,
+        46890,
+        70,
+        667,
+        282,
+        13642,
+        17017,
+        51582
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.14029016,
+      "compression_ratio": 1.4907975,
+      "no_speech_prob": 0.011672974
+    },
+    {
+      "id": 11,
+      "seek": 4856,
+      "start": 48.559998,
+      "end": 53.239998,
+      "text": " Satu bayangan terlepas dari tasnya",
+      "tokens": [
+        50365,
+        5344,
+        84,
+        13642,
+        17017,
+        1796,
+        306,
+        20990,
+        15597,
+        8023,
+        7457,
+        50599
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.16244717,
+      "compression_ratio": 1.5957447,
+      "no_speech_prob": 0.021484375
+    },
+    {
+      "id": 12,
+      "seek": 4856,
+      "start": 53.239998,
+      "end": 55.519997,
+      "text": " Merayap ketakutan di dinding",
+      "tokens": [
+        50599,
+        6124,
+        320,
+        569,
+        14979,
+        514,
+        30624,
+        1026,
+        274,
+        9245,
+        50713
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.16244717,
+      "compression_ratio": 1.5957447,
+      "no_speech_prob": 0.021484375
+    },
+    {
+      "id": 13,
+      "seek": 4856,
+      "start": 55.519997,
+      "end": 58.46,
+      "text": " Lalu menghilang kebalik cerobong asap",
+      "tokens": [
+        50713,
+        441,
+        4929,
+        15330,
+        42829,
+        656,
+        803,
+        2645,
+        1035,
+        10146,
+        996,
+        556,
+        382,
+        569,
+        50860
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.16244717,
+      "compression_ratio": 1.5957447,
+      "no_speech_prob": 0.021484375
+    },
+    {
+      "id": 14,
+      "seek": 59,
+      "start": 58.46,
+      "end": 71.479996,
+      "text": " Ia tidak bersembunyi di bawah Ia justru memanjat menara deret tua Lurus ke arah langit kabut Ia tidak bersembunyi di bawah Ia justru memanjat benara deret tua Lurus ke arah langit kabut Di puncak besi",
+      "tokens": [
+        50860,
+        286,
+        64,
+        18943,
+        5948,
+        15750,
+        409,
+        8461,
+        1026,
+        40463,
+        545,
+        51066,
+        51066,
+        286,
+        64,
+        445,
+        894,
+        1334,
+        282,
+        44254,
+        1706,
+        2419,
+        1163,
+        302,
+        33578,
+        51215,
+        51215,
+        441,
+        374,
+        301,
+        803,
+        15186,
+        71,
+        2265,
+        270,
+        27835,
+        325,
+        51343,
+        51343,
+        286,
+        64,
+        18943,
+        5948,
+        15750,
+        409,
+        8461,
+        1026,
+        40463,
+        545,
+        50543,
+        50543,
+        286,
+        64,
+        445,
+        894,
+        1334,
+        282,
+        44254,
+        3271,
+        2419,
+        1163,
+        302,
+        33578,
+        50693,
+        50693,
+        441,
+        374,
+        301,
+        803,
+        15186,
+        71,
+        2265,
+        270,
+        27835,
+        325,
+        50822,
+        50822,
+        8789,
+        4468,
+        27481,
+        4097,
+        72,
+        50989
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.17106375,
+      "compression_ratio": 1.5027933,
+      "no_speech_prob": 0.014053345
+    },
+    {
+      "id": 15,
+      "seek": 59,
+      "start": 71.479996,
+      "end": 74.02,
+      "text": " Tanganku nyaris merampas tasnya",
+      "tokens": [
+        50989,
+        22063,
+        657,
+        84,
+        18052,
+        27489,
+        3551,
+        1215,
+        296,
+        8023,
+        7457,
+        51116
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.17106375,
+      "compression_ratio": 1.5027933,
+      "no_speech_prob": 0.014053345
+    },
+    {
+      "id": 16,
+      "seek": 59,
+      "start": 74.02,
+      "end": 75.38,
+      "text": " Lalu",
+      "tokens": [
+        51116,
+        441,
+        4929,
+        51184
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.17106375,
+      "compression_ratio": 1.5027933,
+      "no_speech_prob": 0.014053345
+    },
+    {
+      "id": 17,
+      "seek": 59,
+      "start": 75.38,
+      "end": 79.18,
+      "text": " Lampuku menyorot rangka bambu raksasa di belakangnya",
+      "tokens": [
+        51184,
+        441,
+        1215,
+        24164,
+        1706,
+        2454,
+        310,
+        32434,
+        2330,
+        272,
+        2173,
+        84,
+        367,
+        5461,
+        9994,
+        1026,
+        989,
+        514,
+        656,
+        7457,
+        51374
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.17106375,
+      "compression_ratio": 1.5027933,
+      "no_speech_prob": 0.014053345
+    },
+    {
+      "id": 18,
+      "seek": 59,
+      "start": 81.26,
+      "end": 82.84,
+      "text": " Tiap bayangan",
+      "tokens": [
+        51478,
+        20456,
+        569,
+        13642,
+        17017,
+        51557
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.17106375,
+      "compression_ratio": 1.5027933,
+      "no_speech_prob": 0.014053345
+    },
+    {
+      "id": 19,
+      "seek": 59,
+      "start": 82.84,
+      "end": 85.38,
+      "text": " Dicahit rapi dengan benang emas",
+      "tokens": [
+        51557,
+        413,
+        299,
+        545,
+        270,
+        5099,
+        72,
+        13877,
+        3271,
+        656,
+        846,
+        296,
+        51684
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.17106375,
+      "compression_ratio": 1.5027933,
+      "no_speech_prob": 0.014053345
+    },
+    {
+      "id": 20,
+      "seek": 59,
+      "start": 85.38,
+      "end": 87.16,
+      "text": " Jadi layar layang-layang",
+      "tokens": [
+        51684,
+        21662,
+        2360,
+        289,
+        2360,
+        656,
+        12,
+        8376,
+        656,
+        51773
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.17106375,
+      "compression_ratio": 1.5027933,
+      "no_speech_prob": 0.014053345
+    },
+    {
+      "id": 21,
+      "seek": 2875,
+      "start": 87.16,
+      "end": 93.84,
+      "text": " Hanya itu yang cukup ringan sekaligus gelap untuk menangkap angin badai di atas asap",
+      "tokens": [
+        50365,
+        389,
+        8791,
+        9032,
+        5581,
+        37485,
+        1010,
+        4875,
+        282,
+        17215,
+        304,
+        328,
+        301,
+        4087,
+        569,
+        12711,
+        1706,
+        656,
+        34334,
+        364,
+        1494,
+        1578,
+        1301,
+        1026,
+        412,
+        296,
+        382,
+        569,
+        50699
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.10530894,
+      "compression_ratio": 1.6,
+      "no_speech_prob": 0.024765015
+    },
+    {
+      "id": 22,
+      "seek": 2875,
+      "start": 93.84,
+      "end": 96.22,
+      "text": " Ujung sayap terakhir masih kosong",
+      "tokens": [
+        50699,
+        624,
+        29773,
+        584,
+        569,
+        1796,
+        14532,
+        347,
+        31510,
+        19532,
+        556,
+        50818
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.10530894,
+      "compression_ratio": 1.6,
+      "no_speech_prob": 0.024765015
+    },
+    {
+      "id": 23,
+      "seek": 2875,
+      "start": 96.22,
+      "end": 98.46,
+      "text": " Aku berdiri di depan lemtera",
+      "tokens": [
+        50818,
+        41120,
+        5948,
+        67,
+        12988,
+        1026,
+        1367,
+        282,
+        7495,
+        23833,
+        50930
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.10530894,
+      "compression_ratio": 1.6,
+      "no_speech_prob": 0.024765015
+    },
+    {
+      "id": 24,
+      "seek": 2875,
+      "start": 98.46,
+      "end": 102.619995,
+      "text": " Melepas bayanganku sendiri dan memegangi tulangnya",
+      "tokens": [
+        50930,
+        1923,
+        306,
+        20990,
+        13642,
+        656,
+        657,
+        84,
+        39536,
+        3277,
+        1334,
+        1146,
+        43481,
+        30210,
+        656,
+        7457,
+        51138
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.10530894,
+      "compression_ratio": 1.6,
+      "no_speech_prob": 0.024765015
+    },
+    {
+      "id": 25,
+      "seek": 2875,
+      "start": 102.619995,
+      "end": 105.399994,
+      "text": " Tali kami ulur menembus badai",
+      "tokens": [
+        51138,
+        314,
+        5103,
+        34502,
+        20352,
+        374,
+        1706,
+        443,
+        21441,
+        1578,
+        1301,
+        51277
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.10530894,
+      "compression_ratio": 1.6,
+      "no_speech_prob": 0.024765015
+    },
+    {
+      "id": 26,
+      "seek": 2875,
+      "start": 105.399994,
+      "end": 110.14,
+      "text": " Layar bayangan itu menyala emas dan merobek dinding kabut",
+      "tokens": [
+        51277,
+        20084,
+        289,
+        13642,
+        17017,
+        9032,
+        46975,
+        5159,
+        846,
+        296,
+        3277,
+        275,
+        2032,
+        25714,
+        274,
+        9245,
+        27835,
+        325,
+        51514
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.10530894,
+      "compression_ratio": 1.6,
+      "no_speech_prob": 0.024765015
+    },
+    {
+      "id": 27,
+      "seek": 2875,
+      "start": 110.32,
+      "end": 115.08,
+      "text": " Dari celah langit, bayangan warga turun perlahan ke tumit mereka",
+      "tokens": [
+        51523,
+        413,
+        3504,
+        9277,
+        545,
+        2265,
+        270,
+        11,
+        13642,
+        17017,
+        1516,
+        3680,
+        3243,
+        409,
+        680,
+        14918,
+        282,
+        803,
+        13102,
+        270,
+        23171,
+        51761
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.10530894,
+      "compression_ratio": 1.6,
+      "no_speech_prob": 0.024765015
+    },
+    {
+      "id": 28,
+      "seek": 5667,
+      "start": 115.08,
+      "end": 120.08,
+      "text": " Kota bawah akhirnya kembali mengingat pagi",
+      "tokens": [
+        50365,
+        591,
+        5377,
+        40463,
+        545,
+        49843,
+        7457,
+        803,
+        2504,
+        5103,
+        15330,
+        278,
+        267,
+        11812,
+        72,
+        50615
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.12851547,
+      "compression_ratio": 1.2752293,
+      "no_speech_prob": 0.023986816
+    },
+    {
+      "id": 29,
+      "seek": 5667,
+      "start": 120.08,
+      "end": 123.759995,
+      "text": " Di tepi atap ini, kami berdua hanya duduk diam",
+      "tokens": [
+        50615,
+        8789,
+        535,
+        22630,
+        412,
+        569,
+        7408,
+        11,
+        34502,
+        5948,
+        769,
+        64,
+        46291,
+        38512,
+        2034,
+        7484,
+        50799
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.12851547,
+      "compression_ratio": 1.2752293,
+      "no_speech_prob": 0.023986816
+    },
+    {
+      "id": 30,
+      "seek": 5667,
+      "start": 123.759995,
+      "end": 128,
+      "text": " Menjaga satu bayangan panjang yang jatuh bersama",
+      "tokens": [
+        50799,
+        6685,
+        73,
+        9286,
+        27679,
+        13642,
+        17017,
+        2462,
+        26925,
+        5581,
+        361,
+        267,
+        3232,
+        32147,
+        2404,
+        51011
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.12851547,
+      "compression_ratio": 1.2752293,
+      "no_speech_prob": 0.023986816
+    }
+  ]
+}
