@@ -131,18 +131,27 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
   const studioGroup = new THREE.Group();
   studioGroup.visible = false;
   scene.add(studioGroup);
-  const studioKey = new THREE.DirectionalLight(0xfff1dc, 2.2);
-  studioKey.position.set(4, 6, 6);
-  const studioFill = new THREE.DirectionalLight(0x9ab4dc, 1.15);
-  studioFill.position.set(-5, 3, 4);
-  const studioRim = new THREE.DirectionalLight(0xf4a940, 1.1);
+  const studioKey = new THREE.DirectionalLight(0xfff4e2, 2.8);
+  studioKey.position.set(4, 6, 7);
+  const studioFill = new THREE.DirectionalLight(0xaec6ec, 1.65);
+  studioFill.position.set(-5, 3, 5);
+  const studioRim = new THREE.DirectionalLight(0xf4a940, 1.35);
   studioRim.position.set(0, 4, -5);
   const studioPedestal = new THREE.Mesh(
     new THREE.CylinderGeometry(1.4, 1.5, 0.12, 24),
-    new THREE.MeshStandardMaterial({ color: 0x262f3f, roughness: 0.85 })
+    new THREE.MeshStandardMaterial({ color: 0x384356, roughness: 0.82 })
   );
   studioPedestal.position.y = -0.06;
   studioGroup.add(studioKey, studioFill, studioRim, studioPedestal);
+
+  // Practical accent light near Baker bench (S3) & Crane platform work light (S7-S9)
+  const benchWarmLight = new THREE.PointLight(PALETTE.amber, 0, 8.5, 1.4);
+  benchWarmLight.position.set(-1.5, 2.1, -2.0);
+  scene.add(benchWarmLight);
+
+  const craneWarmLight = new THREE.PointLight(PALETTE.amber, 0, 9.5, 1.4);
+  craneWarmLight.position.set(-0.2, STAGE.craneDeckY + 2.5, 1.4);
+  scene.add(craneWarmLight);
 
   // Pre-allocated scratch vectors
   const camPos = new THREE.Vector3();
@@ -158,7 +167,7 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
     nalaPeelShadow.root.visible = vis;
     returningPetals.forEach((p) => (p.mesh.visible = vis));
     kite.root.visible = vis;
-    if (!vis) world.setZoneVisibility({ alley: false, roof: false, crane: false });
+    if (!vis) world.setZoneVisibility({ alley: false, roof: false, crane: false, backdrop: false });
   }
 
   function renderFilm(t) {
@@ -166,6 +175,8 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
     setAllFilmVisible(true);
     scene.background = new THREE.Color(PALETTE.skyNight);
     if (!scene.fog) scene.fog = new THREE.FogExp2(PALETTE.skyNight, 0.022);
+    benchWarmLight.intensity = 0;
+    craneWarmLight.intensity = 0;
 
     // Defaults cleared per frame cleanly
     baker.root.visible = false;
@@ -204,11 +215,11 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
     flash = Math.max(flashPulse(79.0, 0.38), flashPulse(95.8, 0.55));
 
     // Dawn / Smog break transition in S10-S12
-    if (t >= 107.0) {
-      smogSplit = easeInOutCubic(rangeProgress(t, 107.2, 110.6));
-      dawn = easeInOutCubic(rangeProgress(t, 108.4, 113.5));
-      sunIntensity = easeOutCubic(rangeProgress(t, 108.6, 111.4));
-      rain = lerp(0.85, 0.0, smoothstep(108.5, 113.0, t));
+    if (t >= 106.2) {
+      smogSplit = easeInOutCubic(rangeProgress(t, 106.4, 109.6));
+      dawn = easeInOutCubic(rangeProgress(t, 106.8, 111.5));
+      sunIntensity = easeOutCubic(rangeProgress(t, 107.0, 109.8));
+      rain = lerp(0.85, 0.0, smoothstep(107.2, 111.5, t));
     }
     if (t >= 80.5 && t <= 81.5) {
       rain = lerp(0.85, 0.30, Math.sin(rangeProgress(t, 80.5, 81.5) * Math.PI));
@@ -223,9 +234,9 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
     hemiLight.intensity = lerp(0.75, 1.35, dawn);
 
     const stormFogColor = new THREE.Color(PALETTE.skyNight);
-    const dawnFogColor = new THREE.Color(0x886c52);
+    const dawnFogColor = new THREE.Color(0xc48f50);
     scene.fog.color.copy(stormFogColor).lerp(dawnFogColor, dawn);
-    scene.fog.density = lerp(0.022, 0.011, dawn);
+    scene.fog.density = lerp(0.021, 0.008, dawn);
 
     // =========================================================================
     // SHOT CHOREOGRAPHY (S1..S12 locked to subtitles.vtt)
@@ -307,6 +318,7 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
       // S3: High-angle Reveal — Reno Peels Baker's Shadow (26.8 - 39.4s)
       const p = rangeProgress(t, 26.8, 39.4);
       world.setZoneVisibility({ alley: true, roof: false, crane: false });
+      benchWarmLight.intensity = 3.2;
       fov = 38;
       wind = 0.35;
 
@@ -358,7 +370,7 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
     } else if (t < 50.8) {
       // S4: Dynamic Rooftop Pursuit & Billowing Clothesline (39.4 - 50.8s)
       const p = rangeProgress(t, 39.4, 50.8);
-      world.setZoneVisibility({ alley: true, roof: true, crane: false });
+      world.setZoneVisibility({ alley: t < 41.4, roof: true, crane: false });
       fov = 40;
       wind = 0.65;
 
@@ -506,6 +518,7 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
       // S7: Confrontation on Crane Deck -> Spotlights Giant Kite (70.0 - 81.2s)
       const p = rangeProgress(t, 70.0, 81.2);
       world.setZoneVisibility({ alley: false, roof: false, crane: true });
+      craneWarmLight.intensity = 2.6;
       fov = lerp(48, 42, smoothstep(75.5, 81.2, t));
       wind = 0.75;
 
@@ -554,6 +567,7 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
       // S8: Macro Insert -> Reno Stitching with Golden Thread (81.2 - 94.6s)
       const p = rangeProgress(t, 81.2, 94.6);
       world.setZoneVisibility({ alley: false, roof: false, crane: true });
+      craneWarmLight.intensity = 3.0;
       // Macro push in (81.2-88.0), then gentle widen to show bare tip & Nala watching
       const macroOut = easeInOutCubic(rangeProgress(t, 87.8, 94.6));
       fov = lerp(24, 44, macroOut);
@@ -596,6 +610,7 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
       // S9: Nala's Choice — She Peels Loose Her Own Shadow (94.6 - 103.5s)
       const p = rangeProgress(t, 94.6, 103.5);
       world.setZoneVisibility({ alley: false, roof: false, crane: true });
+      craneWarmLight.intensity = 3.2;
       fov = 46;
       wind = lerp(0.65, 1.0, p);
 
@@ -824,11 +839,13 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
   function renderAsset(assetName, viewName = "three-quarter") {
     setAllFilmVisible(false);
     studioGroup.visible = true;
-    scene.background = new THREE.Color(0x28303e);
+    scene.background = new THREE.Color(0x30394a);
     if (scene.fog) scene.fog.density = 0;
+    benchWarmLight.intensity = 0;
+    craneWarmLight.intensity = 0;
     keyLight.intensity = 0.0;
     rimLight.intensity = 0.0;
-    hemiLight.intensity = 0.85;
+    hemiLight.intensity = 1.25;
 
     let targetObj = nala.root;
     let focusY = 0.95;
@@ -839,34 +856,34 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
       nala.root.position.set(0, 0, 0);
       nala.root.rotation.set(0, 0, 0);
       nala.setCastShadow(true);
-      nala.setPose({ walkAmp: 0, lantern: 1.0, beam: 0.4, armL: 0.35, armR: -0.15 });
+      nala.setPose({ walkAmp: 0, lantern: 1.0, beam: 0.0, armL: 0.35, armR: -0.15 });
       targetObj = nala.root;
-      focusY = 0.95;
-      dist = 2.7;
+      focusY = 0.98;
+      dist = 3.1;
     } else if (assetName === "reno") {
       reno.root.visible = true;
       reno.root.position.set(0, 0, 0);
       reno.root.rotation.set(0, 0, 0);
       reno.setPose({ walkAmp: 0, armR: 0.45, showNeedle: true });
       targetObj = reno.root;
-      focusY = 0.72;
-      dist = 2.2;
+      focusY = 0.75;
+      dist = 2.5;
     } else if (assetName === "kite") {
       kite.root.visible = true;
       kite.root.position.set(0, 2.2, 0);
       kite.root.rotation.set(0, 0, 0);
-      kite.setState({ stitchGlow: 1.4, hasFinalTip: true, tipFade: 1.0, flutter: 0.25, time: 1.2 });
+      kite.setState({ stitchGlow: 1.6, hasFinalTip: true, tipFade: 1.0, flutter: 0.25, time: 1.2 });
       targetObj = kite.root;
-      focusY = 2.1;
-      dist = 5.4;
+      focusY = 2.15;
+      dist = 5.6;
     } else if (assetName === "baker") {
       baker.root.visible = true;
       baker.root.position.set(0, 0, 0);
       baker.root.rotation.set(0, 0, 0);
       baker.setPose({ sit: 0 });
       targetObj = baker.root;
-      focusY = 0.85;
-      dist = 2.4;
+      focusY = 0.92;
+      dist = 2.9;
     }
 
     camera.fov = 38;

@@ -40,13 +40,14 @@ function createStreetLamp(tex, { x, y = 0, z = 0, intensity = 2.6 } = {}) {
 
   const coneMat = new THREE.MeshBasicMaterial({
     color: PALETTE.amber,
+    alphaMap: tex.beamMap,
     transparent: true,
-    opacity: 0.11,
+    opacity: 0.24,
     side: THREE.DoubleSide,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
-  const cone = new THREE.Mesh(new THREE.ConeGeometry(1.75, 4.2, 20, 1, true), coneMat);
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(1.75, 4.2, 24, 1, true), coneMat);
   cone.position.set(0.55, 2.08, 0);
   g.add(cone);
 
@@ -219,25 +220,39 @@ export function createWorld(scene, tex) {
     smogCards.push({ card, mat, baseX, baseY, baseZ, side, speed: 0.35 + rng() * 0.55, phase: rng() * Math.PI * 2 });
   }
 
-  // Sunbeam Shafts (burst down in S10-S12)
+  // Sunbeam Shafts + Soft Sun Burst Halo (burst down in S10-S12)
   const sunbeamGroup = new THREE.Group();
   scene.add(sunbeamGroup);
   const sunShafts = [];
   for (let i = 0; i < 5; i++) {
     const sMat = new THREE.MeshBasicMaterial({
       color: PALETTE.sunlight,
+      alphaMap: tex.beamMap,
       transparent: true,
       opacity: 0.0,
       side: THREE.DoubleSide,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    const shaft = new THREE.Mesh(new THREE.PlaneGeometry(4.2 + i * 0.7, 38), sMat);
+    const shaft = new THREE.Mesh(new THREE.PlaneGeometry(5.5 + i * 0.8, 38), sMat);
     shaft.position.set(-4 + i * 3.6, 17, -3.5 + (i % 2) * 2.2);
     shaft.rotation.z = -0.22;
     sunbeamGroup.add(shaft);
     sunShafts.push({ shaft, mat: sMat });
   }
+  const sunHalo = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: tex.glowMap,
+      color: PALETTE.sunlight,
+      transparent: true,
+      opacity: 0.0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    })
+  );
+  sunHalo.position.set(2.5, 28.5, -10.0);
+  sunHalo.scale.set(26, 26, 1);
+  sunbeamGroup.add(sunHalo);
 
   // =========================================================================
   // 1. ZONE 1 — LOWER ALLEY (S1, S2, S3, S11)
@@ -260,18 +275,25 @@ export function createWorld(scene, tex) {
   ];
   for (const b of alleyBuildings) {
     zoneAlley.add(makeBoxMesh(b.w, b.h, 2.4, brickMat, { x: b.x, y: b.h * 0.5, z: b.z, cast: true, receive: true }));
-    // Window cutouts on front wall
+    // Window cutouts with cross-muntin frames (skip upper-left title zone)
     for (let row = 0; row < 3; row++) {
       for (let col = -1; col <= 1; col++) {
-        const lit = rng() > 0.45;
+        const wx = b.x + col * 1.75;
+        const wy = 4.5 + row * 3.1;
+        const inTitleZone = wx < -1.0 && wy > 8.0;
+        const lit = !inTitleZone && rng() > 0.52;
         const win = makeBoxMesh(0.72, 1.15, 0.06, lit ? windowLitMat : windowDarkMat, {
-          x: b.x + col * 1.75,
-          y: 4.5 + row * 3.1,
+          x: wx,
+          y: wy,
           z: b.z + 1.22,
           cast: false,
           receive: false,
         });
         zoneAlley.add(win);
+        if (lit) {
+          zoneAlley.add(makeBoxMesh(0.76, 0.06, 0.08, ironMat, { x: wx, y: wy, z: b.z + 1.25, cast: false }));
+          zoneAlley.add(makeBoxMesh(0.06, 1.18, 0.08, ironMat, { x: wx, y: wy, z: b.z + 1.25, cast: false }));
+        }
       }
     }
   }
@@ -310,9 +332,9 @@ export function createWorld(scene, tex) {
   ];
   for (const l of alleyLamps) zoneAlley.add(l.group);
 
-  // Foreground Framing Parallax Girders (z = 2.6..3.6, never blocking center)
-  const fgGirderL = makeBoxMesh(0.65, 16, 0.35, ironMat, { x: -10.5, y: 7, z: 2.8, cast: false });
-  const fgGirderR = makeBoxMesh(0.55, 16, 0.35, ironMat, { x: 10.8, y: 7, z: 3.1, cast: false });
+  // Foreground Framing Parallax Girders (kept below rooftop y=5.4 so never blocks S4!)
+  const fgGirderL = makeBoxMesh(0.55, 5.4, 0.35, ironMat, { x: -10.5, y: 2.7, z: 2.8, cast: false });
+  const fgGirderR = makeBoxMesh(0.50, 5.4, 0.35, ironMat, { x: 10.8, y: 2.7, z: 3.1, cast: false });
   zoneAlley.add(fgGirderL, fgGirderR);
 
   // =========================================================================
@@ -453,10 +475,14 @@ export function createWorld(scene, tex) {
   kiteString.visible = false;
   scene.add(kiteString);
 
-  function setZoneVisibility({ alley = false, roof = false, crane = false } = {}) {
+  function setZoneVisibility({ alley = false, roof = false, crane = false, backdrop = true } = {}) {
     zoneAlley.visible = alley;
     zoneRoof.visible = roof;
     zoneCrane.visible = crane;
+    skyBackdrop.visible = backdrop;
+    bgGroup.visible = backdrop;
+    smogGroup.visible = backdrop;
+    sunbeamGroup.visible = backdrop;
   }
 
   function updateAtmosphere({ time = 0, wind = 0.3, dawn = 0, smogSplit = 0, sunIntensity = 0, awningBend = 0, sheetGust = 0 } = {}) {
@@ -499,18 +525,20 @@ export function createWorld(scene, tex) {
       sc.mat.opacity = clamp(0.92 * (1 - smogSplit * 0.72), 0.12, 0.92);
     }
 
-    // Sunbeam shafts descending
+    // Sunbeam shafts descending + Sun Burst Halo
     for (let i = 0; i < sunShafts.length; i++) {
       const pulse = 0.85 + 0.15 * Math.sin(time * 1.4 + i);
-      sunShafts[i].mat.opacity = sunIntensity * 0.18 * pulse;
+      sunShafts[i].mat.opacity = sunIntensity * 0.42 * pulse;
       sunShafts[i].shaft.visible = sunIntensity > 0.01;
     }
+    sunHalo.material.opacity = sunIntensity * 0.85;
+    sunHalo.visible = sunIntensity > 0.01;
 
     // Lamp flicker life
     alleyLamps.forEach((l, idx) => {
       const flick = 0.92 + 0.08 * Math.sin(time * 11.0 + idx * 2.1);
       l.light.intensity = (3.1 - idx * 0.3) * flick * (1 - dawn * 0.55);
-      l.coneMat.opacity = 0.11 * flick * (1 - dawn * 0.75);
+      l.coneMat.opacity = 0.24 * flick * (1 - dawn * 0.75);
     });
   }
 

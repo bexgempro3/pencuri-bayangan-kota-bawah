@@ -128,11 +128,11 @@ export function createNala(tex) {
   const root = new THREE.Group();
   root.name = "nala";
 
-  const coatMat = makeMatPair(0x283142, tex, { roughness: 0.86 });
-  const boneMat = makeMatPair(PALETTE.heroBone, tex, { roughness: 0.80 });
-  const inkMat = makeMatPair(0x131720, tex, { roughness: 0.90 });
-  const skinMat = makeMatPair(0xd3b292, tex, { roughness: 0.72 });
-  const hatBandMat = makeMatPair(PALETTE.ochre, tex, { roughness: 0.68 });
+  const coatMat = makeMatPair(0x323d52, tex, { roughness: 0.82 });
+  const boneMat = makeMatPair(0xe6ddd0, tex, { roughness: 0.76 });
+  const inkMat = makeMatPair(0x161c28, tex, { roughness: 0.88 });
+  const skinMat = makeMatPair(0xe4c2a2, tex, { roughness: 0.70 });
+  const hatBandMat = makeMatPair(0xc2863e, tex, { roughness: 0.65 });
   const brassMat = new THREE.MeshStandardMaterial({
     color: PALETTE.brass,
     roughness: 0.28,
@@ -454,10 +454,10 @@ export function createReno(tex) {
   const root = new THREE.Group();
   root.name = "reno";
 
-  const ponchoMat = makeMatPair(PALETTE.ochre, tex, { roughness: 0.88 });
-  const slateMat = makeMatPair(0x364054, tex, { roughness: 0.86 });
-  const inkMat = makeMatPair(PALETTE.ink, tex, { roughness: 0.92 });
-  const skinMat = makeMatPair(0xceb092, tex, { roughness: 0.75 });
+  const ponchoMat = makeMatPair(0xc98a42, tex, { roughness: 0.84 });
+  const slateMat = makeMatPair(0x465570, tex, { roughness: 0.82 });
+  const inkMat = makeMatPair(0x181e2a, tex, { roughness: 0.88 });
+  const skinMat = makeMatPair(0xe0bd9b, tex, { roughness: 0.72 });
   const brassMat = new THREE.MeshStandardMaterial({ color: PALETTE.brass, roughness: 0.25, metalness: 0.85 });
   const goldMat = new THREE.MeshStandardMaterial({
     color: PALETTE.amber,
@@ -641,9 +641,9 @@ export function createReno(tex) {
 
 export function createCitizen(tex, { isBaker = false, coatColor = 0x262e3d } = {}) {
   const root = new THREE.Group();
-  const bodyMat = makeMatPair(isBaker ? 0xc2b8a8 : coatColor, tex, { roughness: 0.88 });
-  const darkMat = makeMatPair(0x161b24, tex, { roughness: 0.90 });
-  const skinMat = makeMatPair(0xc9ab8d, tex, { roughness: 0.75 });
+  const bodyMat = makeMatPair(isBaker ? 0xded6c8 : coatColor, tex, { roughness: 0.84 });
+  const darkMat = makeMatPair(0x232c3c, tex, { roughness: 0.86 });
+  const skinMat = makeMatPair(0xddb998, tex, { roughness: 0.74 });
 
   const hips = new THREE.Group();
   hips.position.set(0, 0.72, 0);
@@ -901,10 +901,10 @@ export function createKite(tex) {
   const tailSegments = [];
   let tailParent = root;
   const ribbonMat = new THREE.MeshStandardMaterial({
-    color: 0x0c0f16,
+    color: 0x161b26,
     emissive: PALETTE.amber,
-    emissiveIntensity: 0.25,
-    roughness: 0.85,
+    emissiveIntensity: 0.45,
+    roughness: 0.80,
     side: THREE.DoubleSide,
   });
   for (let i = 0; i < 7; i++) {
