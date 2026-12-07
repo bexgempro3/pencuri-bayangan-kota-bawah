@@ -245,10 +245,10 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
     if (t < 14.2) {
       // S1: Establishing Vertical Lower City (0.0 - 14.2s)
       const p = rangeProgress(t, 0, 14.2);
-      world.setZoneVisibility({ alley: true, roof: true, crane: false });
-      fov = 36;
-      camPos.set(lerp(-3.5, 1.2, easeInOutCubic(p)), lerp(14.5, 2.8, easeInOutCubic(p)), lerp(12.5, 8.2, p));
-      camTarget.set(lerp(-0.5, 0.0, p), lerp(8.5, 1.8, easeInOutCubic(p)), -2.8);
+      world.setZoneVisibility({ alley: true, roof: false, crane: false });
+      fov = 38;
+      camPos.set(lerp(-3.2, 0.8, easeInOutCubic(p)), lerp(8.8, 2.5, easeInOutCubic(p)), lerp(10.5, 7.2, p));
+      camTarget.set(lerp(-0.8, -0.2, p), lerp(5.2, 1.5, easeInOutCubic(p)), -3.0);
 
       // Nala stands shadowed at catwalk far left looking down in silhouette
       nala.root.position.set(-5.8, STAGE.catwalkY, -4.0);
@@ -318,7 +318,8 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
       // S3: High-angle Reveal — Reno Peels Baker's Shadow (26.8 - 39.4s)
       const p = rangeProgress(t, 26.8, 39.4);
       world.setZoneVisibility({ alley: true, roof: false, crane: false });
-      benchWarmLight.intensity = 3.2;
+      benchWarmLight.position.set(-2.0, 1.9, -3.4);
+      benchWarmLight.intensity = 4.6;
       fov = 38;
       wind = 0.35;
 

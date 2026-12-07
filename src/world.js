@@ -419,17 +419,19 @@ export function createWorld(scene, tex) {
   const zoneCrane = new THREE.Group();
   scene.add(zoneCrane);
 
-  // 4 Vertical Corner Truss Posts (y = 6 .. 22.5)
-  const towerCorners = [[-2.4, -2.6], [2.4, -2.6], [-2.4, 0.6], [2.4, 0.6]];
-  for (const [cx, cz] of towerCorners) {
-    zoneCrane.add(makeBoxMesh(0.18, 16.5, 0.18, ironMat, { x: cx, y: 14.25, z: cz }));
-  }
+  // 4 Vertical Corner Truss Posts (front posts stop cleanly at deck y=18.0 so cameras stay unobstructed!)
+  zoneCrane.add(makeBoxMesh(0.18, 16.5, 0.18, ironMat, { x: -2.4, y: 14.25, z: -2.6 }));
+  zoneCrane.add(makeBoxMesh(0.18, 16.5, 0.18, ironMat, { x: 2.4, y: 14.25, z: -2.6 }));
+  zoneCrane.add(makeBoxMesh(0.18, 12.0, 0.18, ironMat, { x: -2.4, y: 12.0, z: 0.6 }));
+  zoneCrane.add(makeBoxMesh(0.18, 12.0, 0.18, ironMat, { x: 2.4, y: 12.0, z: 0.6 }));
   // Cross bracing & climbing ladder rungs
   for (let y = 7.5; y < 22.0; y += 2.2) {
     zoneCrane.add(makeBoxMesh(4.9, 0.12, 0.12, ironMat, { y, z: -2.6 }));
-    zoneCrane.add(makeBoxMesh(4.9, 0.12, 0.12, ironMat, { y, z: 0.6 }));
     zoneCrane.add(makeBoxMesh(5.3, 0.08, 0.08, ironMat, { y: y + 1.1, z: -2.6, rz: 0.42 }));
-    zoneCrane.add(makeBoxMesh(5.3, 0.08, 0.08, ironMat, { y: y + 1.1, z: 0.6, rz: -0.42 }));
+    if (y < 17.5) {
+      zoneCrane.add(makeBoxMesh(4.9, 0.12, 0.12, ironMat, { y, z: 0.6 }));
+      zoneCrane.add(makeBoxMesh(5.3, 0.08, 0.08, ironMat, { y: y + 1.1, z: 0.6, rz: -0.42 }));
+    }
   }
   for (let y = 7.0; y <= 18.0; y += 0.45) {
     zoneCrane.add(makeBoxMesh(0.68, 0.045, 0.045, ironMat, { x: -1.4, y, z: 0.72 }));

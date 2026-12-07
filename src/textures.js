@@ -268,22 +268,27 @@ export function createTextures() {
   gCtx.fillStyle = gg;
   gCtx.fillRect(0, 0, 256, 256);
 
-  // 8. Soft Feathered Light Beam Alpha Map
+  // 8. Soft Feathered Light Beam Alpha Map (opaque grayscale over #000000 so WebGL alphaMap reads green channel cleanly!)
   const beamC = makeCanvas(256, 256);
   const bmCtx = beamC.getContext("2d");
+  bmCtx.fillStyle = "#000000";
+  bmCtx.fillRect(0, 0, 256, 256);
   const bmGradV = bmCtx.createLinearGradient(0, 0, 0, 256);
-  bmGradV.addColorStop(0, "rgba(255,255,255,0.95)");
-  bmGradV.addColorStop(0.65, "rgba(255,255,255,0.45)");
-  bmGradV.addColorStop(1, "rgba(255,255,255,0.0)");
+  bmGradV.addColorStop(0.0, "#000000");
+  bmGradV.addColorStop(0.14, "#ffffff");
+  bmGradV.addColorStop(0.55, "#787878");
+  bmGradV.addColorStop(1.0, "#000000");
   bmCtx.fillStyle = bmGradV;
   bmCtx.fillRect(0, 0, 256, 256);
-  bmCtx.globalCompositeOperation = "destination-in";
+
+  // Multiply with horizontal center bell curve so side edges fade smoothly to black
+  bmCtx.globalCompositeOperation = "multiply";
   const bmGradH = bmCtx.createLinearGradient(0, 0, 256, 0);
-  bmGradH.addColorStop(0, "rgba(255,255,255,0.0)");
-  bmGradH.addColorStop(0.22, "rgba(255,255,255,0.85)");
-  bmGradH.addColorStop(0.50, "rgba(255,255,255,1.0)");
-  bmGradH.addColorStop(0.78, "rgba(255,255,255,0.85)");
-  bmGradH.addColorStop(1, "rgba(255,255,255,0.0)");
+  bmGradH.addColorStop(0.0, "#000000");
+  bmGradH.addColorStop(0.25, "#9a9a9a");
+  bmGradH.addColorStop(0.50, "#ffffff");
+  bmGradH.addColorStop(0.75, "#9a9a9a");
+  bmGradH.addColorStop(1.0, "#000000");
   bmCtx.fillStyle = bmGradH;
   bmCtx.fillRect(0, 0, 256, 256);
   bmCtx.globalCompositeOperation = "source-over";

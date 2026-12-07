@@ -650,29 +650,34 @@ export function createCitizen(tex, { isBaker = false, coatColor = 0x262e3d } = {
   root.add(hips);
 
   const legL = new THREE.Group();
-  legL.position.set(-0.08, 0, -0.01);
+  legL.position.set(-0.08, 0.08, -0.01);
   hips.add(legL);
-  addCard(legL, makeRoundRectGeo(0.10, 0.70, 0.03, 0.036), darkMat, { y: -0.35, cast: false });
+  addCard(legL, makeRoundRectGeo(0.105, 0.74, 0.03, 0.036), darkMat, { y: -0.37, cast: false });
+  addCard(legL, makeRoundRectGeo(0.14, 0.08, 0.02, 0.044), makeMatPair(0x0d1016, tex), { x: 0.02, y: -0.74, cast: false });
 
   const legR = new THREE.Group();
-  legR.position.set(0.08, 0, 0.01);
+  legR.position.set(0.08, 0.08, 0.01);
   hips.add(legR);
-  addCard(legR, makeRoundRectGeo(0.10, 0.70, 0.03, 0.036), darkMat, { y: -0.35, cast: false });
+  addCard(legR, makeRoundRectGeo(0.105, 0.74, 0.03, 0.036), darkMat, { y: -0.37, cast: false });
+  addCard(legR, makeRoundRectGeo(0.14, 0.08, 0.02, 0.044), makeMatPair(0x0d1016, tex), { x: 0.02, y: -0.74, cast: false });
 
   const torso = new THREE.Group();
-  torso.position.set(0, 0.05, 0);
+  torso.position.set(0, 0.0, 0);
   hips.add(torso);
   addCard(
     torso,
-    makeCardGeo([[-0.18, 0], [0.18, 0], [0.20, 0.52], [-0.20, 0.52]], 0.064, 0.008),
+    makeCardGeo([[-0.19, 0], [0.19, 0], [0.21, 0.54], [-0.21, 0.54]], 0.064, 0.008),
     bodyMat,
     { cast: false }
   );
 
   const head = new THREE.Group();
-  head.position.set(0, 0.55, 0.005);
+  head.position.set(0, 0.54, 0.005);
   torso.add(head);
   addCard(head, makeRoundRectGeo(0.18, 0.21, 0.05, 0.052), skinMat, { y: 0.12, cast: false });
+  const cEye = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.016, 0.014), new THREE.MeshBasicMaterial({ color: PALETTE.ink }));
+  cEye.position.set(0.045, 0.145, 0.036);
+  head.add(cEye);
 
   if (isBaker) {
     // Baker toque hat & moustache
@@ -867,6 +872,12 @@ export function createKite(tex) {
     s.lineTo(pts[2][0], pts[2][1]);
     s.closePath();
     const g = new THREE.ShapeGeometry(s);
+    const pos = g.attributes.position;
+    const uv = g.attributes.uv;
+    for (let i = 0; i < pos.count; i++) {
+      uv.setXY(i, (pos.getX(i) + 1.5) / 3.0, (pos.getY(i) + 1.8) / 3.6);
+    }
+    uv.needsUpdate = true;
     const m = new THREE.Mesh(g, mat);
     m.castShadow = true;
     return m;
