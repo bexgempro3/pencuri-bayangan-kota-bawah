@@ -280,7 +280,7 @@ export function createWorld(scene, tex) {
       for (let col = -1; col <= 1; col++) {
         const wx = b.x + col * 1.75;
         const wy = 4.5 + row * 3.1;
-        const inTitleZone = wx < -1.0 && wy > 8.0;
+        const inTitleZone = wx < 1.2 && wy > 7.2;
         const lit = !inTitleZone && rng() > 0.52;
         const win = makeBoxMesh(0.72, 1.15, 0.06, lit ? windowLitMat : windowDarkMat, {
           x: wx,

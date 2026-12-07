@@ -374,6 +374,8 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
       world.setZoneVisibility({ alley: t < 41.4, roof: true, crane: false });
       fov = 40;
       wind = 0.65;
+      craneWarmLight.position.set(13.5, STAGE.roofBY + 2.2, 0.2);
+      craneWarmLight.intensity = 2.4;
 
       // Tin awning bend impulse right at 40.4s
       const impact = rangeProgress(t, 40.2, 41.4);
