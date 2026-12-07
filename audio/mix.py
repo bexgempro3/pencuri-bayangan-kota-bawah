@@ -49,6 +49,17 @@ def safe_wav(name, pitch=1.0, mono=True):
     return None
 
 
+def mix_layers(*pairs):
+    valid = [(np.asarray(arr, dtype=np.float64), float(g)) for arr, g in pairs if arr is not None and len(arr) > 0]
+    if not valid:
+        return np.zeros(1, dtype=np.float64)
+    n_max = max(len(a) for a, _ in valid)
+    out = np.zeros(n_max, dtype=np.float64)
+    for a, g in valid:
+        out[: len(a)] += a * g
+    return out
+
+
 def tile_bed(sig, target_dur, fade_sec=1.0):
     n_target = int(round(target_dur * SR))
     if sig.ndim == 1:
@@ -73,7 +84,8 @@ def build_event_sound(e, rng):
     if t_name == "bell_toll":
         w = safe_wav("bell.wav", pitch=0.88 * p_var)
         res = modal(noise(0.02, rng) * env_exp(0.02, 0.004), [(196.0, 2.4, 1.0), (392.0, 1.4, 0.6), (588.0, 0.8, 0.35)])
-        sig = norm(lp(w[: len(res)], 1600) * 0.6 + norm(res) * 0.55)
+        w_lp = lp(w[: len(res)], 1600) if w is not None else None
+        sig = norm(mix_layers((norm(w_lp) if w_lp is not None else None, 0.6), (norm(res), 0.55)))
         return fade(sig, 0.02, 0.6) * 0.65
 
     if t_name == "lamp_hum":
@@ -89,9 +101,9 @@ def build_event_sound(e, rng):
         thud = lp(noise(0.06, rng) * env_exp(0.06, 0.015), 420)
         if t_name == "footstep_roof":
             tin = modal(noise(0.02, rng) * env_exp(0.02, 0.003), [(210.0, 0.11, 0.8), (470.0, 0.07, 0.5)])
-            base = norm(w) * 0.7 + norm(tin[: len(w)]) * 0.35
+            base = norm(mix_layers((norm(w), 0.7), (norm(tin), 0.35)))
         else:
-            base = norm(w) * 0.8 + norm(thud[: len(w)]) * 0.25
+            base = norm(mix_layers((norm(w), 0.8), (norm(thud), 0.25)))
         return fade(base, 0.003, 0.04) * 0.55
 
     if t_name == "footstep_burst":
@@ -141,26 +153,20 @@ def build_event_sound(e, rng):
         exc = hp(noise(0.035, rng), 900) * env_exp(0.035, 0.005)
         tin = norm(modal(exc, [(175, 0.52, 1.0), (365, 0.36, 0.75), (790, 0.22, 0.5), (1420, 0.14, 0.35)]))
         thump = norm(sweep(np.linspace(145, 42, int(0.28 * SR)))) * env_exp(0.28, 0.09)
-        n_max = max(len(w), len(tin))
-        out = np.zeros(n_max)
-        out[: len(w)] += w * 0.55
-        out[: len(tin)] += tin * 0.62
-        out[: len(thump)] += thump * 0.75
+        out = mix_layers((w, 0.55), (tin, 0.62), (thump, 0.75))
         return fade(saturate(norm(out), 1.4), 0.003, 0.2) * 0.85
 
     if t_name == "cloth_whip":
         w = norm(safe_wav("cloth.wav", pitch=1.12 * p_var))
         whoosh = norm(swept_bp(pink(0.55, rng), (380, 2400), bw_ratio=0.5)) * env_ar(0.55, 0.04, 0.22)
-        out = np.zeros(max(len(w), len(whoosh)))
-        out[: len(w)] += w * 0.68
-        out[: len(whoosh)] += whoosh * 0.65
+        out = mix_layers((w, 0.68), (whoosh, 0.65))
         return fade(norm(out), 0.01, 0.15) * 0.72
 
     if t_name in ("grappling_clack", "metal_rung"):
         w = norm(safe_wav("metal_hit.wav", pitch=1.15 * p_var))
         exc = hp(noise(0.02, rng), 1500) * env_exp(0.02, 0.002)
         clang = norm(modal(exc, [(680 * p_var, 0.25, 0.9), (1380 * p_var, 0.16, 0.65), (2740, 0.09, 0.4)]))
-        out = w[: len(clang)] * 0.45 + clang * 0.70
+        out = mix_layers((w, 0.45), (clang, 0.70))
         return fade(norm(out), 0.002, 0.12) * 0.60
 
     if t_name in ("shadow_scurry", "shadow_flutter", "petal_drift"):
@@ -220,11 +226,7 @@ def build_event_sound(e, rng):
         wind_g = norm(safe_wav("wind.wav", pitch=1.18))
         whoosh = norm(swept_bp(pink(2.4, rng), (220, 2100), bw_ratio=0.5)) * env_ar(2.4, 0.12, 0.8)
         sub = norm(sweep(np.linspace(115, 42, int(0.6 * SR)))) * env_exp(0.6, 0.18)
-        out = np.zeros(len(whoosh))
-        out[: len(cloth)] += cloth * 0.65
-        out[: len(wind_g[: len(out)])] += wind_g[: len(out)] * 0.55
-        out += whoosh * 0.75
-        out[: len(sub)] += sub * 0.65
+        out = mix_layers((cloth, 0.65), (wind_g[: len(whoosh)], 0.55), (whoosh, 0.75), (sub, 0.65))
         return fade(norm(out), 0.02, 0.6) * 0.85
 
     if t_name == "smog_shatter":
