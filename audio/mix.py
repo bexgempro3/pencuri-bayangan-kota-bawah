@@ -316,7 +316,7 @@ def main():
     fx = room(fx, size=0.48, mix=0.22, damp=0.52)
 
     amb_bed = build_living_ambience(dur, rng)
-    amb = duck(amb_bed * 0.26, vo, amount=0.52, threshold=0.018, hold=0.22, smooth=0.18)
+    amb = duck(amb_bed * 0.52, vo, amount=0.48, threshold=0.018, hold=0.22, smooth=0.18)
 
     mix = limit(vo + fx + amb, ceiling=0.94)
     save_wav("audio/mix.wav", mix, SR)

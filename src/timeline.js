@@ -205,7 +205,7 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
     let fov = 42;
 
     if (t < 0.8) fadeBlack = 1 - smoothstep(0.0, 0.8, t);
-    if (t > 130.6) fadeBlack = smoothstep(130.6, 132.0, t);
+    if (t > 128.6) fadeBlack = lerp(0.0, 0.78, smoothstep(128.6, 130.6, t)) + lerp(0.0, 0.22, smoothstep(130.6, 132.0, t));
 
     // Lightning pulse helper
     const flashPulse = (center, width = 0.45) => {
@@ -381,13 +381,13 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
       const impact = rangeProgress(t, 40.2, 41.4);
       awningBend = Math.sin(impact * Math.PI) * 0.24;
 
-      // Reno sprints across Rooftop A (starting at x=2.6) -> leaps chimney gap -> Rooftop B (zero shadow!)
+      // Reno sprints across Rooftop A -> leaps chimney gap -> Rooftop B (zero shadow!)
       const rx = lerp(2.6, 15.0, easeInOutCubic(p));
       const renoGapJump = Math.sin(rangeProgress(t, 45.2, 47.0) * Math.PI) * 1.45;
       const renoBaseY = rx < 6.5 ? STAGE.roofAY : rx > 9.2 ? STAGE.roofBY : STAGE.roofAY;
       reno.root.visible = true;
       reno.setCastShadow(false); // ZERO SHADOW!
-      reno.root.position.set(rx, renoBaseY + renoGapJump, -1.0);
+      reno.root.position.set(rx, renoBaseY + renoGapJump, -0.35);
       reno.root.rotation.y = 0.25;
       reno.setPose({
         walk: t * 14.5,
@@ -398,12 +398,12 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
       });
 
       // Nala rebounds off tin awning onto Roof A -> vaults gap through bedsheets onto Roof B!
-      let nx, ny, nz = -1.1;
+      let nx, ny, nz = -0.45;
       if (t < 41.2) {
         const j = rangeProgress(t, 39.4, 41.2);
         nx = lerp(1.5, 0.2, j);
         ny = lerp(STAGE.awningY + 0.05, STAGE.roofAY, easeOutCubic(j)) + Math.sin(j * Math.PI) * 1.4;
-        nz = lerp(-4.4, -1.1, j);
+        nz = lerp(-4.4, -0.45, j);
       } else {
         const rp = rangeProgress(t, 41.2, 50.8);
         nx = lerp(0.2, 11.4, easeInOutCubic(rp));
@@ -495,11 +495,14 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
       // S6: Upward Crane Climb Into Smog Ceiling (60.4 - 70.0s)
       const p = rangeProgress(t, 60.4, 70.0);
       world.setZoneVisibility({ alley: false, roof: true, crane: true });
-      fov = 30; // dramatic low-angle 28-30mm upward crane!
+      fov = 32; // dramatic low-angle upward crane!
       wind = lerp(0.55, 0.88, p);
 
       const renoY = lerp(10.2, 17.8, easeInOutCubic(p));
       const nalaY = lerp(7.8, 15.6, easeInOutCubic(p));
+
+      craneWarmLight.position.set(-0.5, lerp(10.5, 17.5, p), 2.8);
+      craneWarmLight.intensity = 3.8;
 
       reno.root.visible = true;
       reno.setCastShadow(false);
@@ -510,12 +513,12 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
       nala.root.position.set(-1.38, nalaY, 0.85);
       nala.root.rotation.y = 0.0;
       nala.setCastShadow(true);
-      nala.setPose({ climb: t * 6.8, armR: 2.2 + Math.sin(t * 6.8) * 0.5, armL: 2.2 - Math.sin(t * 6.8) * 0.5, lantern: 0.8, wind: 0.85 });
+      nala.setPose({ climb: t * 6.8, armR: 2.2 + Math.sin(t * 6.8) * 0.5, armL: 2.2 - Math.sin(t * 6.8) * 0.5, lantern: 1.2, wind: 0.85 });
 
-      camPos.set(lerp(2.4, 1.2, p), lerp(9.5, 16.5, p), lerp(5.8, 5.2, p));
-      camTarget.set(-1.2, lerp(11.8, 18.8, p), 0.2);
+      camPos.set(lerp(2.4, 1.2, p), lerp(9.5, 16.5, p), lerp(6.2, 5.4, p));
+      camTarget.set(-1.2, lerp(11.4, 18.2, p), 0.2);
 
-      keyLight.position.set(-6, 22, 6);
+      keyLight.position.set(-5, 22, 7);
       keyLight.target.position.set(-1.2, lerp(10, 17, p), 0);
     } else if (t < 81.2) {
       // S7: Confrontation on Crane Deck -> Spotlights Giant Kite (70.0 - 81.2s)
@@ -635,16 +638,16 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
         wind: wind,
       });
 
-      // Nala's shadow rises off crane floor and locks into final wingtip!
+      // Nala's shadow rises clearly across amber deck & locks into final wingtip!
       nalaPeelShadow.root.visible = tipLocked < 0.95;
       nalaPeelShadow.root.position.set(
-        lerp(-1.95, 2.25, peelP),
-        STAGE.craneDeckY + 0.14 + peelP * 1.9,
-        lerp(-0.5, -1.35, peelP)
+        lerp(-1.55, 2.05, peelP),
+        STAGE.craneDeckY + 0.35 + Math.sin(peelP * Math.PI * 0.5) * 1.95,
+        lerp(-0.25, -1.25, peelP)
       );
-      nalaPeelShadow.root.rotation.x = lerp(-Math.PI * 0.48, 0.0, peelP);
-      nalaPeelShadow.root.scale.setScalar(1 - tipLocked * 0.45);
-      nalaPeelShadow.setCurl({ peel: peelP, sway: 0.65, time: t });
+      nalaPeelShadow.root.rotation.set(lerp(-0.65, 0.0, peelP), 0.15, lerp(0.18, -0.25, peelP));
+      nalaPeelShadow.root.scale.setScalar(1.1 - tipLocked * 0.45);
+      nalaPeelShadow.setCurl({ peel: 0.35 + peelP * 0.55, sway: 0.75, eyeGlow: 0.45, time: t });
 
       reno.root.visible = true;
       reno.setCastShadow(false);
@@ -765,14 +768,14 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
       keyLight.position.set(8, 24, 6);
       keyLight.target.position.set(-1.5, 0.5, -2.5);
     } else {
-      // S12: Closing Hero Frame — Sitting Together Casting One Shared Shadow (120.4 - 132.0s)
+      // S12: Closing Hero Frame — Sitting Together on Front Deck Casting One Shared Shadow (120.4 - 132.0s)
       const p = rangeProgress(t, 120.4, 132.0);
       world.setZoneVisibility({ alley: false, roof: false, crane: true });
       fov = 44;
       wind = 0.28;
 
-      // Both cast warm long shared shadows across the high platform!
-      nala.root.position.set(-0.65, STAGE.craneDeckY - 0.15, 0.55);
+      // Both sit at front lip of deck (z=1.35) casting one long united shadow behind them across wooden deck!
+      nala.root.position.set(-0.68, STAGE.craneDeckY + 0.06, 1.32);
       nala.root.rotation.y = 0.18;
       nala.setCastShadow(true);
       nala.setPose({
@@ -789,7 +792,7 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
 
       reno.root.visible = true;
       reno.setCastShadow(true); // RENO NOW HAS A SHARED SHADOW!
-      reno.root.position.set(0.28, STAGE.craneDeckY - 0.08, 0.55);
+      reno.root.position.set(0.28, STAGE.craneDeckY + 0.06, 1.32);
       reno.root.rotation.y = -0.15;
       reno.setPose({
         legL: 1.35,
@@ -802,21 +805,21 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
         showNeedle: false,
       });
 
-      // Kite gliding serenely high in the sunlit sky
-      const kx = 2.4 + Math.sin(t * 0.9) * 0.55;
-      const ky = 26.8 + Math.cos(t * 1.1) * 0.35;
+      // Kite gliding serenely high in the sunlit sky above crane jib
+      const kx = 2.6 + Math.sin(t * 0.9) * 0.55;
+      const ky = 27.6 + Math.cos(t * 1.1) * 0.35;
       const kz = -8.5;
       kite.root.visible = true;
       kite.root.position.set(kx, ky, kz);
       kite.root.rotation.set(-0.22, -0.18, Math.sin(t * 0.8) * 0.08);
-      kite.setState({ stitchGlow: 1.6, hasFinalTip: true, tipFade: 1.0, flutter: 0.35, time: t });
-      world.updateKiteString(0.32, STAGE.craneDeckY + 0.85, 0.55, kx, ky - 1.3, kz, true);
+      kite.setState({ stitchGlow: 1.8, hasFinalTip: true, tipFade: 1.0, flutter: 0.35, time: t });
+      world.updateKiteString(0.32, STAGE.craneDeckY + 0.95, 1.32, kx, ky - 1.3, kz, true);
 
-      camPos.set(lerp(-0.4, -0.2, p), STAGE.craneDeckY + 2.2, lerp(6.2, 7.2, p));
-      camTarget.set(0.5, STAGE.craneDeckY + 2.8, -2.5);
+      camPos.set(lerp(-0.4, -0.2, p), STAGE.craneDeckY + 3.05, lerp(6.6, 7.6, p));
+      camTarget.set(0.5, STAGE.craneDeckY + 2.45, -2.5);
 
-      // Angle key light forward-right so both cast one long united shadow behind them!
-      keyLight.position.set(4.5, STAGE.craneDeckY + 3.2, 8.5);
+      // Angle key light forward-right so both cast one long united shadow visibly across the deck!
+      keyLight.position.set(3.8, STAGE.craneDeckY + 4.5, 8.5);
       keyLight.target.position.set(-0.2, STAGE.craneDeckY, -1.5);
     }
 

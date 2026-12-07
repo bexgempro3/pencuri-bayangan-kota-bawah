@@ -370,9 +370,9 @@ export function createWorld(scene, tex) {
     }
   }
 
-  // Corrugated Air Vent Housing (for S5 loose shadow crawl)
+  // Corrugated Air Vent Housing (set back at z=-2.9 so rooftop sprint lane stays clear)
   const ventGroup = new THREE.Group();
-  ventGroup.position.set(13.8, STAGE.roofBY, -2.0);
+  ventGroup.position.set(13.8, STAGE.roofBY, -2.9);
   zoneRoof.add(ventGroup);
   ventGroup.add(makeBoxMesh(2.4, 1.75, 1.6, tinMat, { y: 0.875 }));
   for (let l = 0; l < 4; l++) {

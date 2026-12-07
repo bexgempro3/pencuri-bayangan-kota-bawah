@@ -106,7 +106,7 @@ export function createOverlay(canvas, cues = []) {
       ctx.restore();
     }
 
-    // 4. Vignette & Lightning Flash
+    // 6. Vignette & Lightning Flash
     ctx.fillStyle = vignette;
     ctx.fillRect(0, 0, W, H);
     if (flash > 0.01) {
@@ -114,7 +114,48 @@ export function createOverlay(canvas, cues = []) {
       ctx.fillRect(0, 0, W, H);
     }
 
-    // 5. Opening Title Card (0.7s -> 5.2s, held >= 4s cleanly in upper-left sky space)
+    // 7. VTT-Synced Indonesian Subtitles
+    if (showSubs && cues.length) {
+      const cue = cues.find((c) => t >= c.start && t <= c.end);
+      if (cue) {
+        const lines = cue.text.split("\n");
+        ctx.save();
+        ctx.font = '600 22px "CaptionFont", sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        const lineH = 29;
+        let maxW = 0;
+        for (const l of lines) maxW = Math.max(maxW, ctx.measureText(l).width);
+        const boxW = maxW + 44;
+        const boxH = lines.length * lineH + 18;
+        const boxX = (W - boxW) * 0.5;
+        const boxY = H - 56 - boxH * 0.5;
+
+        ctx.fillStyle = "rgba(9, 11, 16, 0.82)";
+        drawRoundedRect(boxX, boxY, boxW, boxH, 8);
+        ctx.fill();
+
+        ctx.fillStyle = "#F4A940";
+        drawRoundedRect(boxX, boxY + 6, 4, boxH - 12, 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#F5EFE6";
+        for (let i = 0; i < lines.length; i++) {
+          const ly = boxY + 11 + lineH * (i + 0.5);
+          ctx.fillText(lines[i], W * 0.5 + 2, ly);
+        }
+        ctx.restore();
+      }
+    }
+
+    // 8. Fade in / out black curtain
+    if (fadeBlack > 0.005) {
+      ctx.fillStyle = `rgba(9, 11, 16, ${clamp(fadeBlack, 0, 1).toFixed(3)})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    // 9. Opening Title Card (0.7s -> 5.4s) & Closing Title Card (128.6s -> 132.0s over soft darkened backdrop)
     if (t >= 0.7 && t <= 5.4) {
       const aIn = smoothstep(0.7, 1.35, t);
       const aOut = 1 - smoothstep(4.6, 5.4, t);
@@ -142,66 +183,23 @@ export function createOverlay(canvas, cues = []) {
       }
     }
 
-    // 6. Closing Title Card (128.4s -> 132.0s)
-    if (t >= 128.4) {
-      const a = smoothstep(128.4, 129.4, t) * (1 - smoothstep(131.3, 132.0, t));
+    if (t >= 128.6) {
+      const a = smoothstep(128.6, 129.4, t) * (1 - smoothstep(131.2, 132.0, t));
       if (a > 0.01) {
         ctx.save();
         ctx.globalAlpha = a;
         ctx.textAlign = "center";
         ctx.fillStyle = "#F5EFE6";
-        ctx.shadowColor = "rgba(9, 11, 16, 0.85)";
+        ctx.shadowColor = "rgba(9, 11, 16, 0.92)";
         ctx.shadowBlur = 16;
-        ctx.font = '700 38px "DisplayFont", serif';
-        ctx.fillText("PENCURI BAYANGAN KOTA BAWAH", W * 0.5, 160);
+        ctx.font = '700 40px "DisplayFont", serif';
+        ctx.fillText("PENCURI BAYANGAN KOTA BAWAH", W * 0.5, H * 0.46);
         ctx.shadowBlur = 0;
         ctx.fillStyle = "#F4A940";
-        ctx.font = '600 14px "CaptionFont", sans-serif';
-        ctx.fillText("TAMAT", W * 0.5, 192);
+        ctx.font = '600 15px "CaptionFont", sans-serif';
+        ctx.fillText("TAMAT", W * 0.5, H * 0.52);
         ctx.restore();
       }
-    }
-
-    // 7. VTT-Synced Indonesian Subtitles
-    if (showSubs && cues.length) {
-      const cue = cues.find((c) => t >= c.start && t <= c.end);
-      if (cue) {
-        const lines = cue.text.split("\n");
-        ctx.save();
-        ctx.font = '600 22px "CaptionFont", sans-serif';
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-
-        const lineH = 29;
-        let maxW = 0;
-        for (const l of lines) maxW = Math.max(maxW, ctx.measureText(l).width);
-        const boxW = maxW + 44;
-        const boxH = lines.length * lineH + 18;
-        const boxX = (W - boxW) * 0.5;
-        const boxY = H - 56 - boxH * 0.5;
-
-        ctx.fillStyle = "rgba(9, 11, 16, 0.82)";
-        drawRoundedRect(boxX, boxY, boxW, boxH, 8);
-        ctx.fill();
-
-        // Crisp amber left accent bar
-        ctx.fillStyle = "#F4A940";
-        drawRoundedRect(boxX, boxY + 6, 4, boxH - 12, 2);
-        ctx.fill();
-
-        ctx.fillStyle = "#F5EFE6";
-        for (let i = 0; i < lines.length; i++) {
-          const ly = boxY + 11 + lineH * (i + 0.5);
-          ctx.fillText(lines[i], W * 0.5 + 2, ly);
-        }
-        ctx.restore();
-      }
-    }
-
-    // 8. Fade in / out black curtain
-    if (fadeBlack > 0.005) {
-      ctx.fillStyle = `rgba(9, 11, 16, ${clamp(fadeBlack, 0, 1).toFixed(3)})`;
-      ctx.fillRect(0, 0, W, H);
     }
   }
 
