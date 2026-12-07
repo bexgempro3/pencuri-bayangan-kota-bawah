@@ -120,7 +120,7 @@ def build_event_sound(e, rng):
         mech = modal(exc, [(1820 * p_var, 0.045, 1.0), (3350 * p_var, 0.032, 0.75), (5200, 0.018, 0.4)])
         if t_name == "servo_lock":
             latch = modal(exc, [(940, 0.08, 0.9), (1480, 0.05, 0.6)])
-            mech[: len(latch)] += latch * 0.7
+            mech = mix_layers((norm(mech), 1.0), (norm(latch), 0.7))
         return fade(norm(mech), 0.002, 0.03) * 0.52
 
     if t_name == "match_strike":
@@ -133,14 +133,11 @@ def build_event_sound(e, rng):
 
     if t_name == "shear_snip":
         exc1 = hp(noise(0.025, rng), 2400) * env_exp(0.025, 0.0025)
-        snip = modal(exc1, [(3150 * p_var, 0.065, 1.0), (5420 * p_var, 0.042, 0.82), (8100, 0.025, 0.45)])
-        out = np.zeros(int(0.42 * SR))
-        out[: len(snip)] += norm(snip)
+        snip = norm(modal(exc1, [(3150 * p_var, 0.065, 1.0), (5420 * p_var, 0.042, 0.82), (8100, 0.025, 0.45)]))
+        snip2 = norm(modal(exc1, [(3280 * p_var, 0.055, 1.0), (5620 * p_var, 0.035, 0.75)]))
         off = int(0.16 * SR)
-        snip2 = modal(exc1, [(3280 * p_var, 0.055, 1.0), (5620 * p_var, 0.035, 0.75)])
-        end = min(len(out), off + len(snip2))
-        out[off:end] += norm(snip2[: end - off]) * 0.82
-        return fade(out, 0.002, 0.05) * 0.62
+        snip2_pad = np.concatenate([np.zeros(off), snip2 * 0.82])
+        return fade(norm(mix_layers((snip, 1.0), (snip2_pad, 1.0))), 0.002, 0.05) * 0.62
 
     if t_name == "paper_peel":
         dur = 1.5
@@ -184,8 +181,7 @@ def build_event_sound(e, rng):
     if t_name in ("wind_rise", "kite_flutter"):
         w = norm(safe_wav("wind.wav", pitch=1.06 * p_var))
         gust = norm(swept_bp(pink(2.2, rng), (300, 1450), bw_ratio=0.45)) * env_ar(2.2, 0.4, 0.7)
-        n = min(len(w), len(gust))
-        return fade(norm(w[:n] * 0.6 + gust[:n] * 0.65), 0.1, 0.5) * 0.62
+        return fade(norm(mix_layers((w[: len(gust)], 0.6), (gust, 0.65))), 0.1, 0.5) * 0.62
 
     if t_name == "tower_creak":
         dur = 1.3
@@ -196,11 +192,8 @@ def build_event_sound(e, rng):
     if t_name in ("thunder_distant", "thunder_crack"):
         w = norm(safe_wav("thunder.wav", pitch=0.95 * p_var))
         sub = norm(lp(brown(2.8, rng), 145)) * env_ar(2.8, 0.05, 1.6)
-        n = min(len(w), len(sub))
-        mix = w[:n] * 0.72 + sub[:n] * 0.75
-        if t_name == "thunder_crack":
-            crack = norm(hp(noise(0.18, rng), 700) * env_exp(0.18, 0.035))
-            mix[: len(crack)] += crack * 0.65
+        crack = norm(hp(noise(0.18, rng), 700) * env_exp(0.18, 0.035)) if t_name == "thunder_crack" else None
+        mix = mix_layers((w[: len(sub)], 0.72), (sub, 0.75), (crack, 0.65))
         return fade(norm(mix), 0.01, 0.7) * (0.85 if t_name == "thunder_crack" else 0.62)
 
     if t_name == "hush_pause":
@@ -211,8 +204,7 @@ def build_event_sound(e, rng):
         p1 = plucked(1.4, freq * p_var, decay=0.996, brightness=0.65, rng=rng)
         p2 = plucked(1.4, freq * 1.5 * p_var, decay=0.994, brightness=0.7, rng=rng) * 0.45
         silk = swept_bp(pink(0.45, rng), (1800, 4200), bw_ratio=0.3) * env_ar(0.45, 0.03, 0.2)
-        out = norm(p1 + p2) * 0.72
-        out[: len(silk)] += norm(silk) * 0.32
+        out = mix_layers((norm(p1 + p2), 0.72), (norm(silk), 0.32))
         return fade(norm(out), 0.008, 0.35) * 0.55
 
     if t_name == "shadow_peel_nala":
@@ -237,11 +229,8 @@ def build_event_sound(e, rng):
             noise(0.05, rng) * env_exp(0.05, 0.01),
             [(293.66, 1.8, 0.8), (440.0, 1.6, 0.75), (587.33, 1.4, 0.65), (880.0, 1.1, 0.45)],
         )
-        out = np.zeros(int(3.6 * SR))
-        out[: len(th[: len(out)])] += th[: len(out)] * 0.65
-        out[: len(sub)] += sub * 0.85
-        out[: len(air)] += air * 0.70
-        out[: len(bloom[: len(out)])] += norm(bloom[: len(out)]) * 0.55
+        cap = int(3.6 * SR)
+        out = mix_layers((th[:cap], 0.65), (sub, 0.85), (air, 0.70), (norm(bloom[:cap]), 0.55))
         return fade(saturate(norm(out), 1.3), 0.01, 0.9) * 0.95
 
     if t_name == "shadow_snap":
@@ -256,10 +245,7 @@ def build_event_sound(e, rng):
             + plucked(3.2, 440.0, decay=0.998, brightness=0.60, rng=rng) * 0.45
             + plucked(3.2, 587.33, decay=0.998, brightness=0.65, rng=rng) * 0.4
         )
-        out = norm(chord) * 0.62
-        if chime is not None:
-            n = min(len(out), len(chime))
-            out[:n] += norm(chime[:n]) * 0.48
+        out = mix_layers((norm(chord), 0.62), (norm(chime[: len(chord)]) if chime is not None else None, 0.48))
         return fade(norm(out), 0.08, 1.1) * 0.65
 
     return None
