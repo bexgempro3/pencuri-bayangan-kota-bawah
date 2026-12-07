@@ -219,6 +219,7 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
     const dawnKeyColor = new THREE.Color(0xffd788);
     keyLight.color.copy(stormKeyColor).lerp(dawnKeyColor, dawn);
     keyLight.intensity = lerp(1.55, 2.75, dawn) + flash * 2.2;
+    rimLight.intensity = lerp(0.85, 0.55, dawn);
     hemiLight.intensity = lerp(0.75, 1.35, dawn);
 
     const stormFogColor = new THREE.Color(PALETTE.skyNight);
@@ -419,7 +420,7 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
       camTarget.set(lerp(nx + 1.5, rx - 0.8, 0.5), 7.4, -1.2);
 
       keyLight.position.set(camX - 4, 15, 2.5);
-      keyLight.target.set(camX, 6.5, -1.2);
+      keyLight.target.position.set(camX, 6.5, -1.2);
     } else if (t < 60.4) {
       // S5: Loose Shadow Escapes & Reveals Bread-Steam Hands (50.8 - 60.4s)
       const p = rangeProgress(t, 50.8, 60.4);
@@ -474,7 +475,7 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
       camTarget.set(lerp(12.8, 13.8, p), STAGE.roofBY + 1.15, -1.6);
 
       keyLight.position.set(8, 14, 3);
-      keyLight.target.set(13.2, STAGE.roofBY + 0.8, -1.5);
+      keyLight.target.position.set(13.2, STAGE.roofBY + 0.8, -1.5);
     } else if (t < 70.0) {
       // S6: Upward Crane Climb Into Smog Ceiling (60.4 - 70.0s)
       const p = rangeProgress(t, 60.4, 70.0);
@@ -500,7 +501,7 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
       camTarget.set(-1.2, lerp(11.8, 18.8, p), 0.2);
 
       keyLight.position.set(-6, 22, 6);
-      keyLight.target.set(-1.2, lerp(10, 17, p), 0);
+      keyLight.target.position.set(-1.2, lerp(10, 17, p), 0);
     } else if (t < 81.2) {
       // S7: Confrontation on Crane Deck -> Spotlights Giant Kite (70.0 - 81.2s)
       const p = rangeProgress(t, 70.0, 81.2);
@@ -548,7 +549,7 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
       camTarget.set(lerp(-0.6, 1.0, beamPan), STAGE.craneDeckY + 1.35, -1.1);
 
       keyLight.position.set(-4.5, STAGE.craneDeckY + 5, 2.5);
-      keyLight.target.set(0.0, STAGE.craneDeckY + 0.8, -0.8);
+      keyLight.target.position.set(0.0, STAGE.craneDeckY + 0.8, -0.8);
     } else if (t < 94.6) {
       // S8: Macro Insert -> Reno Stitching with Golden Thread (81.2 - 94.6s)
       const p = rangeProgress(t, 81.2, 94.6);
@@ -590,7 +591,7 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
       camTarget.set(lerp(1.15, 0.65, macroOut), STAGE.craneDeckY + lerp(1.45, 1.40, macroOut), -1.1);
 
       keyLight.position.set(-3.5, STAGE.craneDeckY + 4, 2.0);
-      keyLight.target.set(0.8, STAGE.craneDeckY + 1.2, -1.0);
+      keyLight.target.position.set(0.8, STAGE.craneDeckY + 1.2, -1.0);
     } else if (t < 103.5) {
       // S9: Nala's Choice — She Peels Loose Her Own Shadow (94.6 - 103.5s)
       const p = rangeProgress(t, 94.6, 103.5);
@@ -648,7 +649,7 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
       camTarget.set(0.1, STAGE.craneDeckY + 1.6, -1.0);
 
       keyLight.position.set(-4.0, STAGE.craneDeckY + 5, 2.2);
-      keyLight.target.set(0.0, STAGE.craneDeckY + 1.2, -0.8);
+      keyLight.target.position.set(0.0, STAGE.craneDeckY + 1.2, -0.8);
     } else if (t < 110.8) {
       // S10: SIGNATURE SHOT — Launching the Giant Shadow Kite Through the Smog (103.5 - 110.8s)
       const p = rangeProgress(t, 103.5, 110.8);
@@ -690,7 +691,7 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
       camTarget.set(lerp(0.5, kx * 0.7, lift), lerp(STAGE.craneDeckY + 2.5, ky - 1.6, lift), lerp(-1.0, -2.5, lift));
 
       keyLight.position.set(6, 36, 8);
-      keyLight.target.set(0, 24, -1);
+      keyLight.target.position.set(0, 24, -1);
     } else if (t < 120.4) {
       // S11: Shadows Return Like Ink Petals to Sunlit Alley (110.8 - 120.4s)
       const p = rangeProgress(t, 110.8, 120.4);
@@ -744,7 +745,7 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
       });
 
       keyLight.position.set(8, 24, 6);
-      keyLight.target.set(-1.5, 0.5, -2.5);
+      keyLight.target.position.set(-1.5, 0.5, -2.5);
     } else {
       // S12: Closing Hero Frame — Sitting Together Casting One Shared Shadow (120.4 - 132.0s)
       const p = rangeProgress(t, 120.4, 132.0);
@@ -798,7 +799,7 @@ export function createFilmDirector(scene, camera, renderer, tex, world, overlay)
 
       // Angle key light forward-right so both cast one long united shadow behind them!
       keyLight.position.set(4.5, STAGE.craneDeckY + 3.2, 8.5);
-      keyLight.target.set(-0.2, STAGE.craneDeckY, -1.5);
+      keyLight.target.position.set(-0.2, STAGE.craneDeckY, -1.5);
     }
 
     camera.fov = fov;
